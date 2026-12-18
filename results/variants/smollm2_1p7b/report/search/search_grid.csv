@@ -1,0 +1,14 @@
+method,run_id,lr,val_loss,val_flexible_pct,val_strict_pct,selected,delta_pp,ci_low_pp,ci_high_pp
+full,full_lr2.5e-6_s0,3e-06,0.475358,42.6,42.6,False,33.8,29.0,38.6
+full,full_lr5e-6_s0,5e-06,0.464511,44.0,44.0,True,35.2,30.4,40.0
+full,full_lr1e-5_s0,1e-05,0.478369,41.6,41.6,False,32.8,28.0,37.6
+full,full_lr2e-5_s0,2e-05,0.547263,43.4,43.4,False,34.6,29.8,39.6
+full,full_lr5e-5_s0,5e-05,0.660096,42.2,42.2,False,33.4,28.6,38.4
+lora,lora_lr5e-5_s0,5e-05,0.464293,41.8,41.8,False,33.0,28.2,37.8
+lora,lora_lr1e-4_s0,0.0001,0.461064,44.6,44.6,True,35.8,31.0,40.6
+lora,lora_lr2e-4_s0,0.0002,0.466466,44.0,44.0,False,35.2,30.4,40.0
+lora,lora_lr5e-4_s0,0.0005,0.498338,42.2,42.2,False,33.4,28.8,38.2
+qlora,qlora_lr5e-5_s0,5e-05,0.485707,39.4,39.4,False,29.4,24.8,34.2
+qlora,qlora_lr1e-4_s0,0.0001,0.480643,41.2,41.2,False,31.2,26.6,36.0
+qlora,qlora_lr2e-4_s0,0.0002,0.484221,42.4,42.4,True,32.4,27.8,37.2
+qlora,qlora_lr5e-4_s0,0.0005,0.50766,41.4,41.4,False,31.4,26.6,36.2

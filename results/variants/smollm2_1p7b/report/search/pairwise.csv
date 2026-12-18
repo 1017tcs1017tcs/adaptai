@@ -1,0 +1,16 @@
+outcome,task,a,b,n_seeds_a,n_seeds_b,delta_pp,ci_low_pp,ci_high_pp,seed_range_a_pp,seed_range_b_pp,beyond_seed_range,ci_excludes_zero,result
+gsm8k_flexible,gsm8k_val,full,lora,1,1,-0.6,-4.4,3.0,0.0,0.0,True,False,not a real difference
+gsm8k_flexible,gsm8k_val,full,qlora,1,1,1.6,-2.8,5.8,0.0,0.0,True,False,not a real difference
+gsm8k_flexible,gsm8k_val,qlora,lora,1,1,-2.2,-6.4,2.0,0.0,0.0,True,False,not a real difference
+mmlu_non_math,mmlu,full,lora,,,,,,,,,,n/a
+mmlu_non_math,mmlu,full,qlora,,,,,,,,,,n/a
+mmlu_non_math,mmlu,qlora,lora,,,,,,,,,,n/a
+hellaswag,hellaswag,full,lora,,,,,,,,,,n/a
+hellaswag,hellaswag,full,qlora,,,,,,,,,,n/a
+hellaswag,hellaswag,qlora,lora,,,,,,,,,,n/a
+mmlu_math,mmlu,full,lora,,,,,,,,,,n/a
+mmlu_math,mmlu,full,qlora,,,,,,,,,,n/a
+mmlu_math,mmlu,qlora,lora,,,,,,,,,,n/a
+mmlu_college_math,mmlu,full,lora,,,,,,,,,,n/a
+mmlu_college_math,mmlu,full,qlora,,,,,,,,,,n/a
+mmlu_college_math,mmlu,qlora,lora,,,,,,,,,,n/a

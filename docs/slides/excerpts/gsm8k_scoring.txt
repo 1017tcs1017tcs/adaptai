@@ -1,0 +1,12 @@
+def extract_strict(text: str) -> float | None:
+    lines = _HASH_LINE.findall(text)
+    return first_number(lines[-1]) if lines else None
+# ...
+def extract_flexible(text: str) -> float | None:
+    for extractor in (extract_strict, extract_boxed, last_number):
+        value = extractor(text)
+        if value is not None:
+            return value
+    return None
+def is_correct(pred: float | None, gold: float) -> bool:
+    return pred is not None and abs(pred - gold) < _TOLERANCE

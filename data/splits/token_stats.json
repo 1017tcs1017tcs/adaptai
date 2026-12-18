@@ -1,0 +1,23 @@
+{
+  "max_sequence_length": 512,
+  "train": {
+    "n": 6973,
+    "max": 500,
+    "mean": 208.0,
+    "p50": 197,
+    "p95": 315,
+    "p99": 372,
+    "over_max_length": 0,
+    "target_tokens_total": 637660
+  },
+  "val": {
+    "n": 500,
+    "max": 415,
+    "mean": 206.2,
+    "p50": 197,
+    "p95": 315,
+    "p99": 371,
+    "over_max_length": 0,
+    "target_tokens_total": 44374
+  }
+}

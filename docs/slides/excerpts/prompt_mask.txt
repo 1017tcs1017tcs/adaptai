@@ -1,0 +1,10 @@
+    prompt = render_prompt(tokenizer, question, fmt)
+    solution = clean_solution(answer)
+    target = " " + solution.lstrip() if fmt == "plain" else solution
+    prompt_ids = tokenizer(prompt, add_special_tokens=False)["input_ids"]
+    target_ids = tokenizer(target, add_special_tokens=False)["input_ids"]
+    # ...
+    target_ids.append(end_of_turn_id(tokenizer, cfg))
+    input_ids = prompt_ids + target_ids
+    # ...
+    return {"input_ids": input_ids, "labels": [IGNORE_INDEX] * len(prompt_ids) + target_ids}

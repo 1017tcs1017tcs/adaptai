@@ -1,0 +1,4 @@
+# S5.3: chosen by `python -m adaptai.select_lr` on GSM8K val (seed 0). Commit before any final evaluation.
+full: 5.0e-06
+lora: 0.0001
+qlora: 0.0002

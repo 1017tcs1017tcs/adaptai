@@ -1,0 +1,15 @@
+group,subject,model,n_items,n_seeds,bf16_pct,mean_pct,delta_pp,ci_low_pp,ci_high_pp
+math,abstract_algebra,nf4,100,1,30.0,31.0,1.0,-6.0,7.025
+math,college_mathematics,nf4,100,1,36.0,28.0,-8.0,-20.0,4.0
+math,elementary_mathematics,nf4,378,1,39.68254,36.772487,-2.910053,-7.671958,1.851852
+math,high_school_mathematics,nf4,270,1,33.703704,27.407407,-6.296296,-12.962963,0.37037
+math,high_school_statistics,nf4,216,1,39.351852,22.222222,-17.12963,-24.074074,-10.185185
+non_math,high_school_european_history,nf4,165,1,55.757576,45.454545,-10.30303,-16.969697,-3.636364
+non_math,high_school_us_history,nf4,204,1,56.862745,48.039216,-8.823529,-15.686275,-1.960784
+non_math,high_school_world_history,nf4,237,1,61.603376,50.632911,-10.970464,-16.877637,-5.063291
+non_math,prehistory,nf4,324,1,58.641975,56.481481,-2.160494,-6.481481,2.160494
+non_math,anatomy,nf4,135,1,42.962963,50.37037,7.407407,-0.740741,15.555556
+non_math,college_biology,nf4,144,1,56.25,45.833333,-10.416667,-18.055556,-2.777778
+non_math,high_school_biology,nf4,310,1,53.225806,51.935484,-1.290323,-6.451613,3.870968
+non_math,high_school_psychology,nf4,545,1,68.990826,56.880734,-12.110092,-15.963303,-8.440367
+non_math,professional_psychology,nf4,612,1,52.287582,45.915033,-6.372549,-9.96732,-2.777778

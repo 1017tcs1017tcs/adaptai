@@ -1,0 +1,32 @@
+{
+  "train_runtime": 8055.0567,
+  "train_samples_per_second": 2.597,
+  "train_steps_per_second": 0.65,
+  "total_flos": 3.4803907096144896e+16,
+  "train_loss": 0.21996581683146116,
+  "epoch": 3.0,
+  "eval_loss": 0.5163050889968872,
+  "eval_runtime": 31.8913,
+  "eval_samples_per_second": 15.678,
+  "eval_steps_per_second": 15.678,
+  "peak_gpu_reserved_gib": 21.19140625,
+  "peak_gpu_memory_gib": 19.529512882232666,
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "trainable_parameters": 1543714304,
+  "configuration": {
+    "pilot": false,
+    "train_data": "data/gsm8k_final/train",
+    "val_data": "data/gsm8k_final/validation",
+    "seed": 123,
+    "lr": 1e-05,
+    "epochs": 3,
+    "max_length": 768,
+    "accum": 4,
+    "max_steps": -1,
+    "save_steps": 1000,
+    "output": "runs/full_ft_seed123",
+    "resume": null,
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "search": false
+  }
+}

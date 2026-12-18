@@ -1,0 +1,11 @@
+# Local (macOS/CPU) and CI environment: data prep, tokenization and unit tests.
+# GPU-only packages (bitsandbytes, vllm) live in requirements-train.txt / requirements-eval.txt.
+pytest
+PyYAML
+numpy
+torch
+transformers==5.20.2
+datasets==5.2.0
+peft==0.21.3
+accelerate==1.15.0
+matplotlib==3.11.2  # S9.4 report figures (adaptai.report skips figures if it is missing)

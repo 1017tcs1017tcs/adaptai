@@ -1,0 +1,41 @@
+{
+  "task": "gsm8k_test",
+  "model": "/home/seantan/adaptai/models/variants/smollm2_1p7b/full_lr5e-6_s1/model",
+  "revision": null,
+  "baseline": false,
+  "engine": "vllm",
+  "model_form": "bf16",
+  "adapter": null,
+  "hf_batch_size": null,
+  "prompt_format": "0_shot_plain_text",
+  "stop_ids": [
+    0
+  ],
+  "stop_strings": [
+    "\nQuestion:"
+  ],
+  "decoding": "greedy",
+  "max_new_tokens": 512,
+  "n": 1319,
+  "accuracy_flexible": 0.37225170583775585,
+  "accuracy_strict": 0.37149355572403336,
+  "hash_format_rate": 0.9886277482941622,
+  "parse_failure_rate": 0.000758150113722517,
+  "truncated_rate": 0.011372251705837756,
+  "mean_output_tokens": 98.36087945413192,
+  "wall_time_s": 61.6,
+  "meta": {
+    "timestamp": "2026-12-07T02:06:36+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "host": "adaptai-a100",
+    "variant": "smollm2_1p7b",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "device": "cuda",
+    "limit": null,
+    "evidence_path": "results/variants/smollm2_1p7b/full_lr5e-6_s1/eval/gsm8k_test/metrics.json"
+  }
+}

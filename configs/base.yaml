@@ -1,0 +1,77 @@
+# Base Qwen protocol. Final-study settings: configs/variants/smollm2_1p7b.yaml.
+# Preserve these settings; document any deviations in the report.
+# Saved learning-rate choices: configs/variants/smollm2_1p7b.selected_lrs.yaml.
+model:
+  id: Qwen/Qwen2.5-1.5B-Instruct
+  revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+gsm8k:
+  id: openai/gsm8k
+  subset: main
+  revision: 740312add88f781978c0658806c59bc2815b9866
+  split_seed: 42
+  split_file: data/splits/gsm8k_seed42.json
+  train_size: 6973
+  val_size: 500
+  test_size: 1319
+mmlu:
+  id: cais/mmlu
+  revision: c30699e8356da336a370243923dbaf21066bb9fe
+  subjects_file: configs/mmlu_subjects.yaml
+  num_shots: 5                 # exemplars from the `dev` split; scored on `test`
+  scoring: next_token_logprob  # argmax over " A", " B", " C", " D" after "Answer:"; raw text, no chat template
+hellaswag:
+  id: Rowan/hellaswag
+  revision: 218ec52e09a7e7462a5400043bb9a69a41d06b76
+  split: validation
+  size: 10042
+  scoring: mean_token_logprob_of_ending  # raw text, no chat template
+# The GSM8K prompt text (system + user template) lives in src/adaptai/prompts.py,
+# the single source of truth shared by training and every evaluation.
+training:
+  max_sequence_length: 512
+  epochs: 3
+  micro_batch_size: 8
+  gradient_accumulation_steps: 4
+  effective_batch_size: 32
+  optimizer: adamw_torch_fused   # standard 32-bit AdamW for all three methods
+  betas: [0.9, 0.999]
+  epsilon: 1.0e-8
+  weight_decay: 0.0
+  max_grad_norm: 1.0
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  bf16: true
+  gradient_checkpointing: true
+  gradient_checkpointing_kwargs:
+    use_reentrant: false
+  search_seed: 0
+  main_seeds: [1, 2, 3]
+# Shared by the LoRA and QLoRA methods.
+adapter:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  dtype: float32
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+lr_selection:
+  metric: gsm8k_val_accuracy_flexible   # never MMLU, HellaSwag or GSM8K test
+  tie_break: lower_val_loss
+  planned_trials_per_method: 4
+  max_trials_per_method: 5               # +1 point beyond the grid edge if the best LR is at the edge
+gsm8k_eval:
+  engine: vllm
+  decoding: greedy
+  max_new_tokens: 512
+  primary_metric: flexible               # "####" -> \boxed{} -> last number; strict = "####" only
+  parse_failure: incorrect               # no extractable number counts as wrong; the rate is reported
+significance:
+  bootstrap_resamples: 10000
+  confidence: 0.95
+  rule: "abs(mean difference) > max(seed range A, seed range B) AND 95% paired bootstrap CI excludes 0"
+  bootstrap_rng_seed: 2026
+  bootstrap_scheme: "paired two-level: resample seed IDs (same draw for both sides), then items (same indices; MMLU within subject)"
+  equivalence_margin_pp: 2.0             # H1: QLoRA 'similar' to LoRA if the CI lies within +/- 2 pp
+# Recovery is computed from saved results/variants/smollm2_1p7b/report/main/ measurements.
+recovery:
+  large_threshold: 0.80                  # H1 "large": supported if CI lower bound >= 0.80; consistent if point >= 0.80
+  defined_only_if: "Full FT GSM8K delta vs bf16 base > 0 and its 95% CI excludes 0"

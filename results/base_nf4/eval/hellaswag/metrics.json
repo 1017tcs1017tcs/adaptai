@@ -1,0 +1,24 @@
+{
+  "task": "hellaswag",
+  "model": "models/base_nf4/model",
+  "revision": null,
+  "baseline": true,
+  "n": 10042,
+  "accuracy": 0.6536546504680343,
+  "accuracy_sum": 0.49571798446524595,
+  "accuracy_char_norm": 0.6603266281617207,
+  "wall_time_s": 91.4,
+  "meta": {
+    "timestamp": "2026-12-03T19:18:16+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "host": "adaptai-a100",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "device": "cuda",
+    "limit": null,
+    "evidence_path": "results/base_nf4/eval/hellaswag/metrics.json"
+  }
+}

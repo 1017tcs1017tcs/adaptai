@@ -1,0 +1,41 @@
+{
+  "task": "gsm8k_val",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "baseline": false,
+  "engine": "hf",
+  "model_form": "nf4+adapter (unmerged)",
+  "adapter": "/home/seantan/adaptai/models/variants/gsm8k_filtered/qlora_lr5e-5_s0/adapter",
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "hf_batch_size": 32,
+  "prompt_format": "zero_shot_chat",
+  "decoding": "greedy",
+  "max_new_tokens": 512,
+  "n": 500,
+  "accuracy_flexible": 0.678,
+  "accuracy_strict": 0.678,
+  "hash_format_rate": 1.0,
+  "parse_failure_rate": 0.0,
+  "truncated_rate": 0.0,
+  "mean_output_tokens": 88.058,
+  "wall_time_s": 324.1,
+  "meta": {
+    "timestamp": "2026-12-06T16:58:22+0000",
+    "git_commit": null,
+    "git_dirty": true,
+    "python": "3.12.16",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.20.2",
+    "host": "adaptai-a100",
+    "variant": "gsm8k_filtered",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "device": "cuda",
+    "limit": null,
+    "evidence_path": "results/variants/gsm8k_filtered/qlora_lr5e-5_s0/eval/gsm8k_val/metrics.json"
+  }
+}

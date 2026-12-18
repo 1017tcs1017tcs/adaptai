@@ -1,0 +1,12 @@
+{
+  "run": "full_lr1e-5_s0",
+  "lr": 1e-05,
+  "questions": 500,
+  "baseline_correct": 422,
+  "tuned_correct": 339,
+  "gained": 36,
+  "lost": 119,
+  "delta_pp": -16.6,
+  "truncated": 0,
+  "validation_loss": 0.5904985070228577
+}

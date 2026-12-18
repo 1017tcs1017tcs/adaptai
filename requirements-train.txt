@@ -1,0 +1,12 @@
+# GPU training environment (.venv-train). Versions proven on CUDA 12.8 by the earlier
+# full fine-tuning runs (results/full_ft_results/requirements.txt). PyPI torch 2.9.1 wheels are CUDA 12.8 builds.
+torch==2.9.1
+transformers==5.20.2
+peft==0.21.3
+bitsandbytes==0.50.2
+accelerate==1.15.0
+datasets==5.2.0
+huggingface_hub==2.4.0
+numpy==2.2.6
+scipy==1.15.3
+PyYAML==6.0.4

@@ -1,0 +1,30 @@
+{
+  "task": "gsm8k_val",
+  "model": "models/base_nf4/model",
+  "revision": null,
+  "baseline": true,
+  "engine": "vllm",
+  "decoding": "greedy",
+  "max_new_tokens": 512,
+  "n": 500,
+  "accuracy_flexible": 0.806,
+  "accuracy_strict": 0.024,
+  "hash_format_rate": 0.032,
+  "parse_failure_rate": 0.0,
+  "truncated_rate": 0.014,
+  "mean_output_tokens": 259.166,
+  "wall_time_s": 78.3,
+  "meta": {
+    "timestamp": "2026-12-03T19:14:02+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "host": "adaptai-a100",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "device": "cuda",
+    "limit": null,
+    "evidence_path": "results/base_nf4/eval/gsm8k_val/metrics.json"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "task": "gsm8k_test",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "baseline": true,
+  "engine": "vllm",
+  "prompt_format": "0_shot_plain_text",
+  "decoding": "greedy",
+  "max_new_tokens": 512,
+  "n": 1319,
+  "accuracy_flexible": 0.053828658074298714,
+  "accuracy_strict": 0.0,
+  "hash_format_rate": 0.0,
+  "parse_failure_rate": 0.0,
+  "truncated_rate": 0.6262319939347991,
+  "mean_output_tokens": 444.45640636846093,
+  "wall_time_s": 63.4,
+  "meta": {
+    "timestamp": "2026-12-04T00:16:55+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "host": "adaptai-a100",
+    "variant": null,
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "device": "cuda",
+    "limit": null,
+    "evidence_path": "results/base_bf16/eval/gsm8k_test_plain0/metrics.json"
+  }
+}

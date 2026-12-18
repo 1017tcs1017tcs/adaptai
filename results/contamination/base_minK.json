@@ -1,0 +1,25 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "k": 0.2,
+  "groups": {
+    "val (from GSM8K train)": {
+      "n": 500,
+      "min_k20_mean": -0.7818722963476696,
+      "token_logprob_mean": -0.1609444646986153,
+      "auc_vs_test": 0.9999969673995451
+    },
+    "other GSM8K train": {
+      "n": 1000,
+      "min_k20_mean": -0.8276190925314784,
+      "token_logprob_mean": -0.17042889577175246,
+      "auc_vs_test": 0.9999992418498863
+    },
+    "GSM8K test": {
+      "n": 1319,
+      "min_k20_mean": -7.246103829415445,
+      "token_logprob_mean": -2.268273696129297,
+      "auc_vs_test": null
+    }
+  }
+}

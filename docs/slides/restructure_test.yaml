@@ -1,0 +1,60 @@
+# Standalone layout preview. The tagged production deck also checks every storyboard entry.
+slides:
+  - layout: system-diagram
+    title: We froze the learning rates before the nine main runs
+    stages:
+      - [Split GSM8K, "{{train_n}} training questions\n{{val_n}} validation questions\n{{test_n}} official test questions"]
+      - [Search learning rates, "LoRA pilot needs a gain of ≥{{pilot_threshold}} points over zero-shot. Compare rates on validation."]
+      - [Freeze rates, "Keep the validation winner for each method before testing any tuned model."]
+      - ["Train {{main_runs}} models", "{{methods}} methods × {{seeds}} seeds\nOne spot A100\nCheckpoint and resume"]
+      - [Evaluate, "Generate GSM8K answers\nScore MMLU answer letters\nScore HellaSwag endings"]
+      - [Apply decision rules, "Paired bootstrap over seeds and questions. Require a gap beyond both seed ranges and a 95% CI excluding zero."]
+    notes: We used validation to make training decisions. Once the rates were frozen, all nine runs went through the same evaluation.
+    sources:
+      - results/variants/smollm2_1p7b/pilot_gate.json
+      - results/variants/smollm2_1p7b/report/main/summary.json
+      - output/pdf/AdaptAI_Final_Report.pdf
+
+  - layout: figure
+    title: Compression accounts for the non-math loss
+    figure: qlora_decomposition
+    caption: Whiskers show paired bootstrap 95% confidence intervals. Each panel has its own horizontal scale.
+    notes: We evaluated the four-bit base before training any adapter. Its non-math loss was already present, and fitting the adapter recovered some of it.
+    sources: [results/variants/smollm2_1p7b/report/main/decomposition.csv]
+
+  - layout: table
+    title: Spot A100 time totaled {{project_spend}} across both models
+    subtitle: Of {{project_hours}} GPU-hours, SmolLM2 used {{smol_hours}} hours ({{smol_spend}}).
+    table_source: cost
+    widths: [5.6, 2.1, 2.1, 2.1]
+    numeric_columns: [1, 2, 3]
+    table_top: 1.93
+    row_height: 0.50
+    table_size: 18
+    caption: "Main-run costs average complete trainer processes. Offline GSM8K costs include loading. Full FT and merged LoRA used bf16 on vLLM. QLoRA used NF4 plus its adapter on Hugging Face."
+    notes: We timed the GSM8K evaluation on the spot A100. The engine changes alongside the model format. The L4 serving experiment is still ahead.
+    sources:
+      - results/variants/smollm2_1p7b/search_summary.csv
+      - results/variants/smollm2_1p7b/report/main/summary.json
+      - results/variants/smollm2_1p7b/*/train_log.json
+      - results/variants/smollm2_1p7b/*/eval/gsm8k_test/metrics.json
+      - results/variants/smollm2_1p7b/bench/train_*.json
+      - costs.csv and README.md (Compute and costs)
+
+  - layout: summary
+    title: What we learned and what we would test next
+    details:
+      - [What failed, Qwen’s exposure to GSM8K made its validation score misleading.]
+      - [What surprised us, Compression caused the QLoRA non-math loss before adapter training.]
+      - [With 10× the budget, Repeat the comparison on a larger model and a second training task.]
+      - [For the report, Measure L4 serving cost and test the adapter rank and target modules.]
+    notes: We would first test whether our finding survives a change of scale and task. For the report we can measure serving and vary the adapter design.
+    sources: [output/pdf/AdaptAI_Final_Report.pdf]
+
+  - layout: figure
+    backup: true
+    title: Lower peak memory came with slower optimizer steps
+    figure: training_cost
+    caption: Artifacts occupied {{full_file}} GB for Full FT and {{adapter_mb}} MB per adapter task, including the tokenizer.
+    notes: We timed equal batches padded to 512 tokens. These controlled step times answer a different question from the total training time on GSM8K.
+    sources: [results/variants/smollm2_1p7b/bench/train_*.json]

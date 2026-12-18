@@ -1,0 +1,41 @@
+{
+  "task": "gsm8k_val",
+  "model": "models/variants/smollm2_1p7b/smoke_full_lr1e-5_s0/model",
+  "revision": null,
+  "baseline": false,
+  "engine": "vllm",
+  "model_form": "bf16",
+  "adapter": null,
+  "hf_batch_size": null,
+  "prompt_format": "0_shot_plain_text",
+  "stop_ids": [
+    0
+  ],
+  "stop_strings": [
+    "\nQuestion:"
+  ],
+  "decoding": "greedy",
+  "max_new_tokens": 512,
+  "n": 50,
+  "accuracy_flexible": 0.36,
+  "accuracy_strict": 0.36,
+  "hash_format_rate": 0.98,
+  "parse_failure_rate": 0.0,
+  "truncated_rate": 0.02,
+  "mean_output_tokens": 102.6,
+  "wall_time_s": 77.8,
+  "meta": {
+    "timestamp": "2026-12-06T19:33:14+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "host": "adaptai-a100",
+    "variant": "smollm2_1p7b",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "device": "cuda",
+    "limit": 50,
+    "evidence_path": "results/variants/smollm2_1p7b/smoke_full_lr1e-5_s0/eval/gsm8k_val/metrics.json"
+  }
+}

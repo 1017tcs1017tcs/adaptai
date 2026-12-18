@@ -1,0 +1,109 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "device": "mps",
+  "dtype": "torch.bfloat16",
+  "context_window": 32768,
+  "probe": {
+    "gsm8k": {
+      "val (from GSM8K train)": {
+        "n": 500,
+        "min_k20_mean": -1.2760061882308291,
+        "token_logprob_mean": -0.2771085721224457,
+        "perplexity_of_mean_logprob": 1.3193096035031069,
+        "auc_vs_GSM8K test": 0.999992,
+        "auc_ci95": [
+          0.99996,
+          1.0
+        ],
+        "auc_mean_logprob_vs_GSM8K test": 1.0
+      },
+      "other GSM8K train": {
+        "n": 500,
+        "min_k20_mean": -1.3608750218476116,
+        "token_logprob_mean": -0.2958023775752839,
+        "perplexity_of_mean_logprob": 1.3442044856318591,
+        "auc_vs_GSM8K test": 0.999996,
+        "auc_ci95": [
+          0.999976,
+          1.0
+        ],
+        "auc_mean_logprob_vs_GSM8K test": 1.0
+      },
+      "GSM8K test": {
+        "n": 500,
+        "min_k20_mean": -7.396866245593506,
+        "token_logprob_mean": -2.29132217174296,
+        "perplexity_of_mean_logprob": 9.888002679921518
+      }
+    },
+    "hellaswag": {
+      "HellaSwag train (ctx + gold ending)": {
+        "n": 500,
+        "min_k20_mean": -7.124938173678812,
+        "token_logprob_mean": -2.824119395344114,
+        "perplexity_of_mean_logprob": 16.846103695045713,
+        "auc_vs_HellaSwag val (ctx + gold ending)": 0.494584,
+        "auc_ci95": [
+          0.4583507,
+          0.5318969
+        ],
+        "auc_mean_logprob_vs_HellaSwag val (ctx + gold ending)": 0.478024
+      },
+      "HellaSwag val (ctx + gold ending)": {
+        "n": 500,
+        "min_k20_mean": -7.111084807539808,
+        "token_logprob_mean": -2.7872273954514672,
+        "perplexity_of_mean_logprob": 16.235941493270527
+      }
+    },
+    "mmlu": {
+      "MMLU dev+val (14 registered subjects)": {
+        "n": 477,
+        "min_k20_mean": -6.898432756250671,
+        "token_logprob_mean": -2.305432403283189,
+        "perplexity_of_mean_logprob": 10.028513677270992,
+        "auc_vs_MMLU test (sample)": 0.5159329140461216,
+        "auc_ci95": [
+          0.47968668763102723,
+          0.5501617400419286
+        ],
+        "auc_mean_logprob_vs_MMLU test (sample)": 0.5222180293501049
+      },
+      "MMLU test (sample)": {
+        "n": 500,
+        "min_k20_mean": -7.019593202945123,
+        "token_logprob_mean": -2.3537682190882907,
+        "perplexity_of_mean_logprob": 10.525156187105242
+      }
+    }
+  },
+  "timings_s": {
+    "probe": 133.0,
+    "perturb": 64.5
+  },
+  "perturb": {
+    "val (from GSM8K train)": {
+      "n": 298,
+      "orig_min_k20_mean": -1.2727468018540198,
+      "pert_min_k20_mean": -4.289959240023351,
+      "orig_logprob_mean": -0.2770394530733874,
+      "pert_logprob_mean": -1.0115979684990941,
+      "paired_delta_min_k20_mean": 3.0172124381693313,
+      "paired_delta_logprob_mean": 0.7345585154257067,
+      "share_orig_higher_min_k20": 1.0,
+      "auc_orig_vs_pert_min_k20": 0.991419305436692
+    },
+    "GSM8K test": {
+      "n": 295,
+      "orig_min_k20_mean": -7.415981846689192,
+      "pert_min_k20_mean": -7.7387213514910815,
+      "orig_logprob_mean": -2.287437727955332,
+      "pert_logprob_mean": -2.517372304953138,
+      "paired_delta_min_k20_mean": 0.3227395048018903,
+      "paired_delta_logprob_mean": 0.2299345769978056,
+      "share_orig_higher_min_k20": 0.7423728813559322,
+      "auc_orig_vs_pert_min_k20": 0.5673829359379489
+    }
+  }
+}

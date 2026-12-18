@@ -1,0 +1,21 @@
+{
+  "split": "registered GSM8K validation",
+  "questions": 500,
+  "baseline_correct": 422,
+  "pilot_correct": 395,
+  "gate_min_correct": 437,
+  "gate_passed": false,
+  "change_pp": -5.4,
+  "newly_correct": 33,
+  "newly_incorrect": 60,
+  "strict_accuracy": 0.79,
+  "fraction_reaching_token_limit": 0.0,
+  "training_rows": 26962,
+  "optimizer_updates": 2529,
+  "seed": 0,
+  "learning_rate": 0.0002,
+  "training_data_sha256": "e9417fec1ce6e9ae2f3f1706e07b355c3a0d7ba5661e1859aa6e6ca6a7ae30cc",
+  "evaluated_at": "2026-12-04T02:11:47+0000",
+  "training_code_commit": null,
+  "evidence_path": "results/variants/fallback_b/pilot_verdict.json"
+}

@@ -1,0 +1,16 @@
+outcome,task,a,b,n_seeds_a,n_seeds_b,delta_pp,ci_low_pp,ci_high_pp,seed_range_a_pp,seed_range_b_pp,beyond_seed_range,ci_excludes_zero,result
+gsm8k_flexible,gsm8k_test,full,lora,3,3,0.808693,-1.566844,3.108415,0.985595,1.592115,False,False,not a real difference
+gsm8k_flexible,gsm8k_test,full,qlora,3,3,1.844832,-0.631792,4.296184,0.985595,1.288855,True,False,not a real difference
+gsm8k_flexible,gsm8k_test,qlora,lora,3,3,-1.036138,-3.108415,1.137225,1.288855,1.592115,False,False,not a real difference
+mmlu_non_math,mmlu,full,lora,3,3,0.921774,0.149477,1.706527,0.112108,0.149477,True,True,real: Full FT > LoRA
+mmlu_non_math,mmlu,full,qlora,3,3,4.795715,3.238665,6.327853,0.112108,0.597907,True,True,real: Full FT > QLoRA
+mmlu_non_math,mmlu,qlora,lora,3,3,-3.873941,-5.381166,-2.35426,0.597907,0.149477,True,True,real: QLoRA < LoRA
+hellaswag,hellaswag,full,lora,3,3,-0.484631,-0.76346,-0.2024,0.189205,0.079665,True,True,real: Full FT < LoRA
+hellaswag,hellaswag,full,qlora,3,3,-0.046471,-0.451437,0.358494,0.189205,0.288787,False,False,not a real difference
+hellaswag,hellaswag,qlora,lora,3,3,-0.43816,-0.856486,-0.016597,0.288787,0.079665,True,True,real: QLoRA < LoRA
+mmlu_math,mmlu,full,lora,3,3,-0.313283,-2.067669,1.409774,1.315789,1.033835,False,False,not a real difference
+mmlu_math,mmlu,full,qlora,3,3,3.696742,0.595238,6.860902,1.315789,2.631579,True,True,real: Full FT > QLoRA
+mmlu_math,mmlu,qlora,lora,3,3,-4.010025,-6.892231,-1.12782,2.631579,1.033835,True,True,real: QLoRA < LoRA
+mmlu_college_math,mmlu,full,lora,3,3,2.0,-2.666667,6.675,3.0,2.0,False,False,not a real difference
+mmlu_college_math,mmlu,full,qlora,3,3,1.666667,-7.008333,10.0,3.0,5.0,False,False,not a real difference
+mmlu_college_math,mmlu,qlora,lora,3,3,0.333333,-7.333333,8.333333,5.0,2.0,False,False,not a real difference

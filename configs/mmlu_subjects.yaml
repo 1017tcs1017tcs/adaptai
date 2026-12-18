@@ -1,0 +1,16 @@
+math:
+  - abstract_algebra
+  - college_mathematics
+  - elementary_mathematics
+  - high_school_mathematics
+  - high_school_statistics
+non_math:
+  - high_school_european_history
+  - high_school_us_history
+  - high_school_world_history
+  - prehistory
+  - anatomy
+  - college_biology
+  - high_school_biology
+  - high_school_psychology
+  - professional_psychology

@@ -1,0 +1,4 @@
+        lps = token_lps[4 * j : 4 * j + 4]
+        mean = [sum(t) / len(t) for t in lps]
+        # ...
+        pred = argmax(mean)

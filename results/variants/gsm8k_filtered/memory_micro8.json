@@ -1,0 +1,22 @@
+{
+  "micro_batch": 8,
+  "sequence_length": 512,
+  "effective_batch": 32,
+  "optimizer": "adamw_torch_fused",
+  "meta": {
+    "timestamp": "2026-12-04T03:03:56+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.20.2",
+    "host": "adaptai-a100",
+    "variant": "gsm8k_filtered",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "evidence_path": "results/variants/gsm8k_filtered/memory_micro8.json"
+  },
+  "status": "passed",
+  "steps": 2,
+  "peak_allocated_gib": 32.463205337524414,
+  "peak_reserved_gib": 36.333984375
+}

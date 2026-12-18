@@ -1,0 +1,36 @@
+model,outcome,task,metric,n_seeds,seeds,n_items,mean_pct,std_pct,seed_range_pp,delta_pp,ci_low_pp,ci_high_pp
+bf16,gsm8k_flexible,gsm8k_test,flexible,1,base,1319,8.794541,,0.0,,,
+bf16,gsm8k_strict,gsm8k_test,strict,1,base,1319,1.36467,,0.0,,,
+bf16,gsm8k_parse_fail,gsm8k_test,parse_fail,1,base,1319,0.227445,,0.0,,,
+bf16,mmlu_math,mmlu,math,1,base,1064,36.842105,,0.0,,,
+bf16,mmlu_college_math,mmlu,college_mathematics,1,base,100,36.0,,0.0,,,
+bf16,mmlu_non_math,mmlu,non_math,1,base,2676,57.698057,,0.0,,,
+bf16,hellaswag,hellaswag,accuracy,1,base,10042,70.314678,,0.0,,,
+nf4,gsm8k_flexible,gsm8k_test,flexible,1,base,1319,5.837756,,0.0,-2.42608,-4.094011,-0.75815
+nf4,gsm8k_strict,gsm8k_test,strict,1,base,1319,0.227445,,0.0,-1.36467,-2.12282,-0.682335
+nf4,gsm8k_parse_fail,gsm8k_test,parse_fail,1,base,1319,0.0,,0.0,-0.30326,-0.60652,-0.075815
+nf4,mmlu_math,mmlu,math,1,base,1064,30.075188,,0.0,-6.766917,-9.774436,-3.759398
+nf4,mmlu_college_math,mmlu,college_mathematics,1,base,100,28.0,,0.0,-8.0,-20.0,4.0
+nf4,mmlu_non_math,mmlu,non_math,1,base,2676,50.896861,,0.0,-6.801196,-8.557549,-5.119581
+nf4,hellaswag,hellaswag,accuracy,1,base,10042,69.717188,,0.0,-0.597491,-1.015734,-0.179247
+full,gsm8k_flexible,gsm8k_test,flexible,3,1 2 3,1319,36.820824,0.516062,0.985595,28.026283,25.246399,30.85671
+full,gsm8k_strict,gsm8k_test,strict,3,1 2 3,1319,36.770281,0.530705,0.985595,35.40561,32.777357,38.059136
+full,gsm8k_parse_fail,gsm8k_test,parse_fail,3,1 2 3,1319,0.075815,0.0,0.0,-0.15163,-0.45489,0.15163
+full,mmlu_math,mmlu,math,3,1 2 3,1064,35.714286,0.677735,1.315789,-1.12782,-3.132832,0.845865
+full,mmlu_college_math,mmlu,college_mathematics,3,1 2 3,100,35.333333,1.527525,3.0,-0.666667,-6.666667,5.333333
+full,mmlu_non_math,mmlu,non_math,3,1 2 3,2676,57.972098,0.057082,0.112108,0.274041,-0.535625,1.083707
+full,hellaswag,hellaswag,accuracy,3,1 2 3,10042,70.85242,0.094995,0.189205,0.537741,0.248954,0.823209
+lora,gsm8k_flexible,gsm8k_test,flexible,3,1 2 3,1319,36.01213,0.861093,1.592115,27.217589,24.488249,30.022745
+lora,gsm8k_strict,gsm8k_test,strict,3,1 2 3,1319,36.01213,0.861093,1.592115,34.64746,32.06975,37.300986
+lora,gsm8k_parse_fail,gsm8k_test,parse_fail,3,1 2 3,1319,0.0,0.0,0.0,-0.227445,-0.530705,0.0
+lora,mmlu_math,mmlu,math,3,1 2 3,1064,36.027569,0.534421,1.033835,-0.814536,-3.195489,1.597744
+lora,mmlu_college_math,mmlu,college_mathematics,3,1 2 3,100,33.333333,1.154701,2.0,-2.666667,-10.0,4.666667
+lora,mmlu_non_math,mmlu,non_math,3,1 2 3,2676,57.050324,0.07779,0.149477,-0.647733,-1.669158,0.411061
+lora,hellaswag,hellaswag,accuracy,3,1 2 3,10042,71.337051,0.041459,0.079665,1.022373,0.677156,1.357631
+qlora,gsm8k_flexible,gsm8k_test,flexible,3,1 2 3,1319,34.975992,0.662388,1.288855,26.712156,24.109174,29.441496
+qlora,gsm8k_strict,gsm8k_test,strict,3,1 2 3,1319,34.975992,0.662388,1.288855,33.383877,30.932525,35.8605
+qlora,gsm8k_parse_fail,gsm8k_test,parse_fail,3,1 2 3,1319,0.025272,0.043772,0.075815,-0.277988,-0.60652,0.0
+qlora,mmlu_math,mmlu,math,3,1 2 3,1064,32.017544,1.320257,2.631579,-4.824561,-7.957393,-1.785714
+qlora,mmlu_college_math,mmlu,college_mathematics,3,1 2 3,100,33.666667,2.516611,5.0,-2.333333,-12.0,7.341667
+qlora,mmlu_non_math,mmlu,non_math,3,1 2 3,2676,53.176383,0.325777,0.597907,-4.521674,-6.103637,-2.914798
+qlora,hellaswag,hellaswag,accuracy,3,1 2 3,10042,70.898891,0.144422,0.288787,0.584213,0.119498,1.045608

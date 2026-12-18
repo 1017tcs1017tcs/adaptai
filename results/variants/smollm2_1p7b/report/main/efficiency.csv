@@ -1,0 +1,4 @@
+method,lr,n_runs,seeds,trainable_params,resumed_runs,peak_memory_allocated_gib_mean,peak_memory_allocated_gib_std,peak_memory_reserved_gib_mean,peak_memory_reserved_gib_std,sec_per_step_mean,sec_per_step_std,train_runtime_s_mean,train_runtime_s_std,wall_time_s_mean,wall_time_s_std
+full,5e-06,3,1 2 3,1711376384,0,31.208678,0.000617,38.545573,0.173974,1.252603,0.007037,819.2024,4.60242,835.966667,4.308519
+lora,0.0001,3,1 2 3,18087936,1,5.903401,0.0003,20.003906,3.742243,1.505528,0.025986,886.1159,186.583795,902.3,196.382586
+qlora,0.0002,3,1 2 3,18087936,1,4.395919,0.000472,18.17513,3.605477,2.008094,0.027564,1181.541767,246.223415,1189.7,246.038229

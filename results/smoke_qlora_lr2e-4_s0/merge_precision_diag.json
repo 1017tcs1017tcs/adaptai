@@ -1,0 +1,58 @@
+[
+  {
+    "label": "noise floor: same bf16 model, two attention kernels",
+    "a": "base_bf16_sdpa",
+    "b": "base_bf16_eager",
+    "top1_agreement": 0.9236,
+    "max_abs_gap": 15.875,
+    "mean_kl": 0.1251216883907951
+  },
+  {
+    "label": "precision floor: bf16 vs fp32 base",
+    "a": "base_fp32",
+    "b": "base_bf16_sdpa",
+    "top1_agreement": 0.9799,
+    "max_abs_gap": 2.403,
+    "mean_kl": 0.0027887494837362053
+  },
+  {
+    "label": "(a) dequantization only, no adapter",
+    "a": "nf4",
+    "b": "deq_bf16",
+    "top1_agreement": 1.0,
+    "max_abs_gap": 0.0,
+    "mean_kl": 0.0
+  },
+  {
+    "label": "(b) + adapter, both unmerged",
+    "a": "nf4+adapter",
+    "b": "deq_bf16+adapter_unmerged",
+    "top1_agreement": 0.9831,
+    "max_abs_gap": 1.75,
+    "mean_kl": 0.002379904796868139
+  },
+  {
+    "label": "(c) merged in bf16 (current export)",
+    "a": "nf4+adapter",
+    "b": "merged_bf16 (current export)",
+    "top1_agreement": 0.9807,
+    "max_abs_gap": 2.203,
+    "mean_kl": 0.00368926215087068
+  },
+  {
+    "label": "(d) exported model on disk",
+    "a": "nf4+adapter",
+    "b": "exported_on_disk",
+    "top1_agreement": 0.9807,
+    "max_abs_gap": 2.203,
+    "mean_kl": 0.00368926215087068
+  },
+  {
+    "label": "(e) merged in fp32, stored bf16",
+    "a": "nf4+adapter",
+    "b": "merged_fp32_then_bf16",
+    "top1_agreement": 0.981,
+    "max_abs_gap": 2.312,
+    "mean_kl": 0.003729736211740575
+  }
+]

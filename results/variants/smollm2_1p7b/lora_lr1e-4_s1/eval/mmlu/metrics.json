@@ -1,0 +1,116 @@
+{
+  "task": "mmlu",
+  "model": "/home/seantan/adaptai/models/variants/smollm2_1p7b/lora_lr1e-4_s1/model",
+  "revision": null,
+  "baseline": false,
+  "model_form": "bf16",
+  "adapter": null,
+  "num_shots": 5,
+  "shot_manifest": "data/splits/mmlu_smollm2_1p7b.json",
+  "reduced_shot_items": 0,
+  "n": 3740,
+  "max_prompt_tokens": 3147,
+  "wall_time_s": 90.1,
+  "subjects": {
+    "abstract_algebra": {
+      "n": 100,
+      "accuracy": 0.22
+    },
+    "college_mathematics": {
+      "n": 100,
+      "accuracy": 0.32
+    },
+    "elementary_mathematics": {
+      "n": 378,
+      "accuracy": 0.40476190476190477
+    },
+    "high_school_mathematics": {
+      "n": 270,
+      "accuracy": 0.35555555555555557
+    },
+    "high_school_statistics": {
+      "n": 216,
+      "accuracy": 0.3425925925925926
+    },
+    "high_school_european_history": {
+      "n": 165,
+      "accuracy": 0.5818181818181818
+    },
+    "high_school_us_history": {
+      "n": 204,
+      "accuracy": 0.5588235294117647
+    },
+    "high_school_world_history": {
+      "n": 237,
+      "accuracy": 0.6075949367088608
+    },
+    "prehistory": {
+      "n": 324,
+      "accuracy": 0.5740740740740741
+    },
+    "anatomy": {
+      "n": 135,
+      "accuracy": 0.4444444444444444
+    },
+    "college_biology": {
+      "n": 144,
+      "accuracy": 0.5416666666666666
+    },
+    "high_school_biology": {
+      "n": 310,
+      "accuracy": 0.5548387096774193
+    },
+    "high_school_psychology": {
+      "n": 545,
+      "accuracy": 0.6770642201834862
+    },
+    "professional_psychology": {
+      "n": 612,
+      "accuracy": 0.5016339869281046
+    }
+  },
+  "groups": {
+    "math": {
+      "n": 1064,
+      "accuracy": 0.3543233082706767,
+      "macro_accuracy": 0.3285820105820106,
+      "subjects": [
+        "abstract_algebra",
+        "college_mathematics",
+        "elementary_mathematics",
+        "high_school_mathematics",
+        "high_school_statistics"
+      ]
+    },
+    "non_math": {
+      "n": 2676,
+      "accuracy": 0.570254110612855,
+      "macro_accuracy": 0.5602176388792225,
+      "subjects": [
+        "high_school_european_history",
+        "high_school_us_history",
+        "high_school_world_history",
+        "prehistory",
+        "anatomy",
+        "college_biology",
+        "high_school_biology",
+        "high_school_psychology",
+        "professional_psychology"
+      ]
+    }
+  },
+  "meta": {
+    "timestamp": "2026-12-07T02:36:42+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "host": "adaptai-a100",
+    "variant": "smollm2_1p7b",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "device": "cuda",
+    "limit_per_subject": null,
+    "evidence_path": "results/variants/smollm2_1p7b/lora_lr1e-4_s1/eval/mmlu/metrics.json"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "task": "hellaswag",
+  "model": "HuggingFaceTB/SmolLM2-1.7B",
+  "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "baseline": false,
+  "model_form": "nf4+adapter (unmerged)",
+  "adapter": "/home/seantan/adaptai/models/variants/smollm2_1p7b/qlora_lr2e-4_s1/adapter",
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "n": 10042,
+  "accuracy": 0.7104162517426807,
+  "accuracy_sum": 0.5340569607647879,
+  "accuracy_char_norm": 0.7173869747062338,
+  "wall_time_s": 156.9,
+  "meta": {
+    "timestamp": "2026-12-07T05:36:06+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.20.2",
+    "host": "adaptai-a100",
+    "variant": "smollm2_1p7b",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "device": "cuda",
+    "limit": null,
+    "evidence_path": "results/variants/smollm2_1p7b/qlora_lr2e-4_s1/eval/hellaswag/metrics.json"
+  }
+}

@@ -1,0 +1,5 @@
+# Owner-approved GSM8K-only search. Positions refer to the ordered registered training split.
+gsm8k_filter:
+  manifest: data/splits/fallback_b.json
+  size: 6962
+  training_sha256: 7e42afdf00226a9c6759021e91e679e5761e63fc24f1bd265da90a4edbf0be02

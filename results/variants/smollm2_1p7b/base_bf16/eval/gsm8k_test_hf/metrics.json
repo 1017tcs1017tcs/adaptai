@@ -1,0 +1,41 @@
+{
+  "task": "gsm8k_test",
+  "model": "HuggingFaceTB/SmolLM2-1.7B",
+  "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "baseline": true,
+  "engine": "hf",
+  "model_form": "bf16",
+  "adapter": null,
+  "hf_batch_size": 32,
+  "prompt_format": "0_shot_plain_text",
+  "stop_ids": [
+    0
+  ],
+  "stop_strings": [
+    "\nQuestion:"
+  ],
+  "decoding": "greedy",
+  "max_new_tokens": 512,
+  "n": 1319,
+  "accuracy_flexible": 0.08263836239575435,
+  "accuracy_strict": 0.01592115238817286,
+  "hash_format_rate": 0.0712661106899166,
+  "parse_failure_rate": 0.003032600454890068,
+  "truncated_rate": 0.2759666413949962,
+  "mean_output_tokens": 163.0705079605762,
+  "wall_time_s": 656.4,
+  "meta": {
+    "timestamp": "2026-12-06T20:14:53+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.20.2",
+    "host": "adaptai-a100",
+    "variant": "smollm2_1p7b",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "device": "cuda",
+    "limit": null,
+    "evidence_path": "results/variants/smollm2_1p7b/base_bf16/eval/gsm8k_test_hf/metrics.json"
+  }
+}

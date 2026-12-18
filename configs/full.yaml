@@ -1,0 +1,4 @@
+method: full
+base_dtype: float32
+train_base: true
+export_dtype: bfloat16

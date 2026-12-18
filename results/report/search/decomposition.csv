@@ -1,0 +1,13 @@
+outcome,component,delta_pp,ci_low_pp,ci_high_pp
+gsm8k_flexible,compression,-3.8,-7.4,-0.2
+gsm8k_flexible,finetuning,,,
+gsm8k_flexible,total,,,
+mmlu_math,compression,-1.12782,-3.665414,1.409774
+mmlu_math,finetuning,,,
+mmlu_math,total,,,
+mmlu_non_math,compression,-2.391629,-3.550075,-1.233184
+mmlu_non_math,finetuning,,,
+mmlu_non_math,total,,,
+hellaswag,compression,-1.603266,-2.041426,-1.165107
+hellaswag,finetuning,,,
+hellaswag,total,,,

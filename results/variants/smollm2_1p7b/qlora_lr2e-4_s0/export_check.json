@@ -1,0 +1,39 @@
+{
+  "n_examples": 16,
+  "merged_vs_as_trained": {
+    "top1_agreement": 0.9845320959010054,
+    "max_abs_logit_gap": 2.90625,
+    "mean_kl": 0.002189622147546106,
+    "n_positions": 2586
+  },
+  "floor_unmerged_vs_as_trained": {
+    "top1_agreement": 0.9876256767208044,
+    "max_abs_logit_gap": 3.28125,
+    "mean_kl": 0.0016564213413650087,
+    "n_positions": 2586
+  },
+  "top1_margin": 0.005,
+  "gsm8k": {
+    "n": 100,
+    "engine": "hf",
+    "accuracy_as_trained": 0.46,
+    "accuracy_merged": 0.52,
+    "difference": 0.06,
+    "tolerance": 0.01
+  },
+  "token_agreement_ok": true,
+  "gsm8k_ok": false,
+  "passed": false,
+  "meta": {
+    "timestamp": "2026-12-06T23:29:11+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.20.2",
+    "host": "adaptai-a100",
+    "variant": "smollm2_1p7b",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "evidence_path": "results/variants/smollm2_1p7b/qlora_lr2e-4_s0/export_check.json"
+  }
+}

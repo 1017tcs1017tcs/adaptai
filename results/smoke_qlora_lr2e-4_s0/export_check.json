@@ -1,0 +1,19 @@
+{
+  "n_examples": 16,
+  "n_positions": 3376,
+  "top1_agreement": 0.9807464454976303,
+  "max_abs_logit_gap": 2.203125,
+  "threshold": 0.99,
+  "passed": false,
+  "meta": {
+    "timestamp": "2026-12-03T18:58:16+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.20.2",
+    "host": "adaptai-a100",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "evidence_path": "results/smoke_qlora_lr2e-4_s0/export_check.json"
+  }
+}

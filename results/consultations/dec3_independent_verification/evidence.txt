@@ -1,0 +1,275 @@
+
+methods.txt
+AdaptAI read-only CPU audit
+=========================
+Paths are relative to the repository unless they start with /tmp. Calculations use the registered question order and official source golds. Each section below is the complete stdout of a read-only diagnosis, including any intermediate tabulations. Local Python, the pinned Hugging Face cached inputs and the repository sources were used with PYTHONPATH=src and .venv/bin/python -B. No model training or inference was performed.
+
+audit.txt comes from audit.py next to this file. It reconstructs data from the registered source revisions and split digests. Targets are decoded and compared to cleaned source text, gold numbers, prompt-masked labels, scored EOS and official chat template. A three-item padded batch is checked separately. The filtered subset matches the mixture prefix. The supervised target-length statistics include EOS. The numeric-operation regex is printed in audit.py.
+
+measurements.txt comes from analysis.py next to this file. I denotes the initial Instruct model, L denotes a GSM8K LoRA run with its LR, F denotes a filtered GSM8K full run with its LR, and Mix is filtered GSM8K plus 20k MetaMathQA. Lengths are n_output_tokens from predictions.jsonl. Quartiles use NumPy interpolation. Gains and losses compare each question's correctness; the overlap-null expectation multiplies individual losses and divides by 422. This expectation is descriptive and does not adjust for difficulty. Training-loss values are means over 10-step records assigned to the epoch in which the record ends, and are approximate epoch summaries. Only the last evaluation loss is available for each method. Reference overlap uses alphanumeric tokens, case folded, subtracts any eight-gram in the question from the reference and tests for at least one remaining eight-gram in the generation. The displayed errors are the first five common regressions of the two lowest-rate runs in split order.
+
+first.txt reruns scripts/rescore_first_answer.py, which examines text before the first blank line or Question: and extracts a number. This sensitivity analysis works for plain-text responses; it prematurely cuts the untuned chat model's multi-paragraph solutions. independent.txt reruns scripts/verify_pilot_claims.py against original references. Paired bootstrap CIs inside its output resample validation questions with replacement 10,000 times (seed 2026); they do not include training-seed variation or selection uncertainty.
+
+verbatim.txt extends the wording diagnostic via verbatim_overlap.py. The share of eligible unique reference eight-grams anywhere in the generation is an exploratory surface-copy proxy. High coverage does not prove memorization and low coverage does not exclude it. The raw-text question-only Min-K statistics in results/contamination were read from the saved files; they were not re-estimated.
+
+difficulty.txt comes from difficulty.py. For standardization, multiply untuned within-bin accuracy in the first split by each bin's prevalence in the second split, then sum. Difficulty bins use reference calculator counts as a proxy. The raw-only arithmetic indicator has the same definition as in audit.py. finals.txt comes from finals.py, comparing each manifest-selected MetaMathQA source trailer independently with its normalized gold using Decimal, and counting the extraction paths of previously correct answers on lost items. For the illustrative mixture test sensitivity, the input is 79.0 - 84.4 = -5.4 points on validation. Attributing 0 to 11.5 points to loss of pre-existing familiarity yields -5.4 to +6.1 points if all other split differences are assumed absent.
+
+
+
+audit.txt
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /Users/seantan/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Dec  2 23:10:53 2026).
+EOS,eval stop IDs,tokenizer 151645 [151645, 151643] <|im_end|>
+GSM8K training n,target mean,median,p25,p75,max seq,bad= 6973 91.44700989531049 83 61.0 113.0 500 {'only_raw_has_numeric_binary_operator': 1066}
+GSM8K validation n,target mean,median,p25,p75,max seq,bad= 500 88.748 82.0 60.0 107.0 415 {'only_raw_has_numeric_binary_operator': 84}
+MetaMathQA n,target mean,median,p25,p75,max seq,bad= 20000 154.78215 137.0 99.0 198.0 512 {}
+native discrepancy examples []
+distinct normalized training queries with conflicting finals (original + additions) 0
+
+
+measurements.txt
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /Users/seantan/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Dec  2 23:10:53 2026).
+GSM8K validation rows. Loss/gain from untreated I; length p25/50/75, strict correct, capped; accuracy counts by reference calculator-count brackets.
+n <=2, ==3, ==4, >=5 169 160 99 72
+I 422 0 0 [212.   257.   321.25] 11 10 152 133 83 54
+L5e-5 360 92 30 [ 59.    81.   109.25] 360 2 144 115 67 34
+L1e-4 353 99 30 [ 60.  83. 111.] 353 0 141 109 66 37
+L2e-4 348 104 30 [ 57.75  81.   113.  ] 348 1 136 112 65 35
+L5e-4 343 104 25 [ 58.    80.   109.25] 343 0 135 110 60 38
+F5e-6 357 101 36 [ 59.    84.   112.25] 357 0 137 116 66 38
+F1e-5 339 119 36 [ 58.  79. 106.] 339 0 134 117 56 32
+F2e-5 316 130 24 [ 58.75  79.   107.25] 315 1 125 100 59 32
+F5e-5 275 162 15 [ 58.  79. 104.] 275 1 118 87 53 17
+Mix 395 60 33 [ 78.75 105.5  135.  ] 395 0 149 122 74 50
+Losses, gains common among run pairs vs I, expected common losses under independent failures among originally-correct.
+L5e-5 F5e-6 52 22 22.0 newly right, newly wrong (second vs first) 54 57
+L2e-4 Mix 37 24 14.8 newly right, newly wrong (second vs first) 76 29
+F5e-6 Mix 33 27 14.4 newly right, newly wrong (second vs first) 74 36
+L5e-5 Mix 28 20 13.1 newly right, newly wrong (second vs first) 77 42
+L5e-5 L2e-4 55 21 22.7 newly right, newly wrong (second vs first) 46 58
+F5e-6 F5e-5 65 11 38.8 newly right, newly wrong (second vs first) 40 122
+logs mean ten-step loss records bucketed by ending epoch, last logged value, final teacher-forced eval, eval epochs, resumed, commit
+L5e-5 0.4605 0.412 0.3766 0.3711 0.4182 [3.0] 654 None results/consultations/dec3_independent_verification/evidence.txt
+L1e-4 0.4546 0.3885 0.3227 0.3154 0.4374 [3.0] 654 None results/consultations/dec3_independent_verification/evidence.txt
+L2e-4 0.4511 0.3571 0.2526 0.2442 0.4771 [3.0] 654 None results/consultations/dec3_independent_verification/evidence.txt
+L5e-4 0.4592 0.3257 0.1719 0.1631 0.5428 [3.0] 654 None results/consultations/dec3_independent_verification/evidence.txt
+F5e-6 0.4544 0.3013 0.1854 0.191 0.5163 [3.0] 654 /home/seantan/adaptai/models/variants/gsm8k_filtered/full_lr5e-6_s0/checkpoints/checkpoint-327 results/consultations/dec3_independent_verification/evidence.txt
+F1e-5 0.4641 0.2634 0.1171 0.1185 0.5905 [3.0] 654 None results/consultations/dec3_independent_verification/evidence.txt
+F2e-5 0.4928 0.2625 0.0897 0.0882 0.6488 [3.0] 654 None results/consultations/dec3_independent_verification/evidence.txt
+F5e-5 0.5695 0.3028 0.0887 0.0842 0.7374 [3.0] 654 None results/consultations/dec3_independent_verification/evidence.txt
+Mix 0.1943 0.1562 0.1139 0.1272 0.4781 [3.0] 2529 None results/consultations/dec3_independent_verification/evidence.txt
+format I val chat 422 500 strict 11 capped 10 median 257.0 reference 8gram (excluding question), correct given hit 37 33
+untuned chat had ref 8gram and correct/correct+lost total L5e-5 33 5
+untuned chat had ref 8gram and correct/correct+lost total F5e-6 33 8
+untuned chat had ref 8gram and correct/correct+lost total Mix 33 4
+format I val _4shot 368 500 strict 281 capped 38 median 101.5 reference 8gram (excluding question), correct given hit 123 99
+4-shot wrong/correct among chat correct --> number regressing with SFT,denom in subgroup L5e-5 39 90 53 332
+4-shot wrong/correct among chat correct --> number regressing with SFT,denom in subgroup F5e-6 36 90 65 332
+4-shot wrong/correct among chat correct --> number regressing with SFT,denom in subgroup Mix 25 90 35 332
+format I val _plain0 25 500 strict 0 capped 294 median 512.0 reference 8gram (excluding question), correct given hit 113 10
+format B val chat 51 500 strict 0 capped 455 median 512.0 reference 8gram (excluding question), correct given hit 15 11
+format B val _4shot 386 500 strict 384 capped 3 median 87.0 reference 8gram (excluding question), correct given hit 120 103
+format B val _plain0 51 500 strict 0 capped 5 median 347.0 reference 8gram (excluding question), correct given hit 130 15
+format B-tuned val chat 360 500 strict 360 capped 1 median 80.0 reference 8gram (excluding question), correct given hit 142 115
+format B-tuned val _4shot 354 500 strict 354 capped 2 median 78.5 reference 8gram (excluding question), correct given hit 129 97
+format B-tuned val _plain0 330 500 strict 309 capped 8 median 95.0 reference 8gram (excluding question), correct given hit 131 94
+format I test chat 962 1319 strict 21 capped 36 median 271 reference 8gram (excluding question), correct given hit 102 73
+format I test _4shot 800 1319 strict 616 capped 94 median 103 reference 8gram (excluding question), correct given hit 230 165
+format I test _plain0 71 1319 strict 0 capped 826 median 512 reference 8gram (excluding question), correct given hit 221 26
+format B test chat 107 1319 strict 5 capped 1183 median 512 reference 8gram (excluding question), correct given hit 20 14
+format B test _4shot 852 1319 strict 840 capped 8 median 91 reference 8gram (excluding question), correct given hit 247 191
+format B test _plain0 114 1319 strict 0 capped 46 median 355 reference 8gram (excluding question), correct given hit 249 31
+copy at tuned L5e-5 128 107
+copy at tuned F5e-6 136 117
+copy at tuned Mix 120 105
+copy at tuned L2e-4 131 111
+copy at tuned F5e-5 138 86
+First five shared regressions in dataset order, original, correct reference and tuned response
+3
+Emma's bank account has $100 in it. Each day of the week, she spends $8. At the end of the week, she goes to the bank and asks for as many $5 bills as her account can give her. She leaves the rest in the account. How many dollars remain in the account?
+She spend $56 because 7 x 8 = <<7*8=56>>56
+She has $44 left in the bank because 100 - 56 = <<100-56=44>>44
+She can get 8 five dollar bills because 44 / 5 = <<44/5=8.8>>8.8
+This is equal to $40 because 8 x 5 = <<8*5=40>>40
+She has $4 left in the account because 44 - 40 = <<44-40=4>>4
+#### 4
+The week's worth of spending is 7 * $8 = $56.
+This leaves $100 - $56 = $44 in the account.
+She can get 2 * $5 = $10 in $5 bills.
+This leaves $44 - $10 = $34 in the account.
+#### 34
+There are 7 days in a week, and she spends $8 each day so she spends 7*8 = $56
+Her account has $100 and she spent $56 so she has 100-56 = $44 left
+She withdraws $5 bills from her account and her account has $44 left so she can withdraw 44/5 = 8 $5 bills
+#### 8
+17
+James buys 20 coins of a cryptocurrency at $15 each.  The value of the coins increases by 2/3.  He sells coins to recoup his original investment.  How many coins did he sell?
+His original investment was 15*20=$<<15*20=300>>300
+The value of his investment increases by 15*2/3=$<<15*2/3=10>>10 per coin
+So each coin was worth 15+10=$<<15+10=25>>25
+So he sold 300/25=<<300/25=12>>12 coins
+#### 12
+The value of the coins increased by 2/3*15=$10
+So the new value of the coins is 15+10=$25
+So he sold 20*2/3=6.666667=7 coins
+#### 7
+He bought 20 coins at $15 each so he spent 20*15=$300
+The value of the coins increased by 2/3 so the new value is 2/3*300=$200
+He needs to sell $300 worth of coins so he sells 300/15=20 coins
+#### 20
+27
+Dulce's father has eight orange trees on his farm. If each tree has 200 fruits and Dulce picks 2/5 of the oranges from each tree, calculate the total number of fruits remaining in all the trees.
+The total number of oranges in all the trees before Dulce picked any is 8 trees * 200 oranges/tree = <<8*200=1600>>1600 oranges.
+If each orange tree has 200 oranges, and Dulce picks 2/5 of each tree's oranges, she picks 2/5 * 200 oranges = <<2/5*200=80>>80 oranges.
+Since the total number of orange trees is eight, Dulce picked 8 trees * 80 oranges/tree = <<8*80=640>>640 oranges from all the trees.
+After picking 640 oranges from the trees, the total number of oranges remaining became 1600 oranges - 640 oranges = 960 oranges.
+#### 960
+If each tree has 200 oranges, Dulce picks 2/5*200 = 80 oranges from each tree.
+The total number of oranges picked from all the trees is 80*8 = 640
+The total number of oranges remaining in all the trees is 640+200*8 = 2400
+#### 2400
+If each tree has 200 oranges, Dulce picks 2/5*200 = 80 oranges from each tree.
+The total number of oranges Dulce picks from all the trees is 80*8 = 640
+The total number of oranges remaining in all the trees is 8*200-640 = 1280-640 = 640
+#### 640
+41
+Oleg is an event organizer. He is organizing an event with 80 guests where 40 of them are men, half the number of men are women, and the rest are children. If he added 10 children to the guest list, how many children will there be at the event?
+There are 40/2= <<40/2=20>>20 women at the event.
+Hence, there are a total of 40 + 20 = <<40+20=60>>60 men and women at the event.
+So, the total number of children at the event is 80 - 60 = <<80-60=20>>20.
+After Oleg added 10 children to the guest list, there are a total of 20 + 10 = <<20+10=30>>30 children.
+#### 30
+There are 80/2 = 40 women at the event.
+So, there are 40 men + 40 women = 80 people who are not children.
+Thus, there are 80 guests - 80 people who are not children = 0 children at the event.
+If Oleg added 10 children to the guest list, there will be 0 + 10 = 10 children at the event.
+#### 10
+There are 80/2 = 40 women at the event.
+So, there are a total of 40 men + 40 women = 80 guests at the event.
+Thus, there are 80 - 40 = 40 children at the event.
+After adding 10 children, the total number of children at the event will be 40 + 10 = 50.
+#### 50
+59
+The tallest of 3 trees is 108 feet.  The middle sized tree is 6 feet less than half the height of the tallest tree. The smallest tree is 1/4 the height of the middle tree.  How tall is the smallest tree?
+Tallest Tree: <<108=108>>108 feet
+Middle sized tree:(108/2)-6=<<108/2-6=48>>48 feet
+Smallest tree:48/4=<<48/4=12>>12 feet
+#### 12
+The middle tree is 6/2=3 feet less than the tallest tree.
+So the middle tree is 108-6=102 feet tall.
+The smallest tree is 1/4*102=25.5 feet tall.
+#### 25.5
+The middle tree is 6/2=3 feet less than the tallest tree.
+So the middle tree is 108-6=102 feet.
+The smallest tree is 1/4*102=25.5 feet.
+#### 25.5
+
+
+first.txt
+base_bf16/eval/gsm8k_val_plain0                            registered   5.0%   first-answer  71.8%
+base_bf16/eval/gsm8k_val_4shot                             registered  73.6%   first-answer  71.8%
+base_bf16/eval/gsm8k_test_plain0                           registered   5.4%   first-answer  58.6%
+base_bf16/eval/gsm8k_test_4shot                            registered  60.7%   first-answer  59.1%
+variants/fallback_a/base_bf16/eval/gsm8k_val_plain0        registered  10.2%   first-answer  74.0%
+variants/fallback_a/base_bf16/eval/gsm8k_val_4shot         registered  77.2%   first-answer  77.0%
+variants/fallback_a/base_bf16/eval/gsm8k_test_plain0       registered   8.6%   first-answer  61.3%
+variants/fallback_a/base_bf16/eval/gsm8k_test_4shot        registered  64.6%   first-answer  64.1%
+
+
+independent.txt
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /Users/seantan/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Dec  2 23:10:53 2026).
+=== 1. Re-scored counts (out of 500; same 500 val questions verified for every file)
+  run                                       flex strict first hit512 multi####  stored flex / per-row agree
+  Instruct untuned (chat, 0-shot)            422     11     3     10         0  422 / True
+  Instruct LoRA 5e-5 (6,973)                 360    360   360      2         0  360 / True
+  Instruct LoRA 1e-4 (6,973)                 353    353   353      0         0  353 / True
+  Instruct LoRA 2e-4 (6,973)                 348    348   348      1         0  348 / True
+  Instruct LoRA 5e-4 (6,973)                 343    343   343      0         0  343 / True
+  Instruct LoRA 2e-4 Fallback B (26,962)     395    395   395      0         0  395 / True
+  Instruct FULL FT 5e-6 (6,962)              357    357   357      0         0  357 / True
+  Instruct FULL FT 1e-5 (6,962)              339    339   339      0         0  339 / True
+  Instruct FULL FT 2e-5 (6,962)              316    315   316      1         0  316 / True
+  Instruct FULL FT 5e-5 (6,962)              275    275   275      1         0  275 / True
+  Base untuned                                51      0    30    455       298   51 / True
+  Base LoRA 5e-5                             360    360   360      1         0  360 / True
+  Base LoRA 2e-4                             358    358   358      0         0  358 / True
+  Base untuned_4shot                         386    384   385      3         0  386 / True
+  Base LoRA 5e-5_4shot                       354    354   355      2         3  354 / True
+  Base LoRA 2e-4_4shot                       167    154   337    195       375  167 / True
+  Base untuned_plain0                         51      0   370      5         0   51 / True
+  Base LoRA 5e-5_plain0                      330    309   368      8        24  330 / True
+  Base LoRA 2e-4_plain0                      146    135   247     36       451  146 / True
+=== 2. Paired comparisons (flexible unless noted)
+  Instruct untuned vs LoRA 5e-5 (6,973)                          422 -> 360  gained  30 lost  92  change -12.4 pt  95% CI [-16.6, -8.2]
+  Instruct untuned vs LoRA 1e-4 (6,973)                          422 -> 353  gained  30 lost  99  change -13.8 pt  95% CI [-18.0, -9.4]
+  Instruct untuned vs LoRA 2e-4 (6,973)                          422 -> 348  gained  30 lost 104  change -14.8 pt  95% CI [-19.2, -10.6]
+  Instruct untuned vs LoRA 5e-4 (6,973)                          422 -> 343  gained  25 lost 104  change -15.8 pt  95% CI [-20.0, -11.6]
+  Instruct untuned vs LoRA 2e-4 Fallback B (26,962)              422 -> 395  gained  33 lost  60  change -5.4 pt  95% CI [-9.2, -1.6]
+  Instruct untuned vs FULL FT 5e-6 (6,962)                       422 -> 357  gained  36 lost 101  change -13.0 pt  95% CI [-17.4, -8.6]
+  Instruct untuned vs FULL FT 1e-5 (6,962)                       422 -> 339  gained  36 lost 119  change -16.6 pt  95% CI [-21.4, -11.8]
+  Instruct untuned vs FULL FT 2e-5 (6,962)                       422 -> 316  gained  24 lost 130  change -21.2 pt  95% CI [-25.6, -16.6]
+  Instruct untuned vs FULL FT 5e-5 (6,962)                       422 -> 275  gained  15 lost 162  change -29.4 pt  95% CI [-34.0, -24.8]
+  Base 4-shot: untuned vs LoRA 5e-5                              386 -> 354  gained  41 lost  73  change -6.4 pt  95% CI [-10.6, -2.2]
+  Base plain 0-shot, first-answer: untuned vs LoRA 5e-5          370 -> 368  gained  53 lost  55  change -0.4 pt  95% CI [-4.4, +3.6]
+  Base 4-shot: untuned vs LoRA 2e-4                              386 -> 167  gained  17 lost 236  change -43.8 pt  95% CI [-48.8, -39.0]
+  Base plain 0-shot, first-answer: untuned vs LoRA 2e-4          370 -> 247  gained  36 lost 159  change -24.6 pt  95% CI [-29.6, -19.6]
+=== 3. Training logs
+  Instruct LoRA 5e-5 (6,973)               variant=None method=lora lr=5e-05 seed=0 n_train=6973 steps=654 micro=8x4=32 rev=989aa79 resumed=None peak=10.3GiB smoke=False
+  Instruct LoRA 1e-4 (6,973)               variant=None method=lora lr=0.0001 seed=0 n_train=6973 steps=654 micro=8x4=32 rev=989aa79 resumed=None peak=10.3GiB smoke=False
+  Instruct LoRA 2e-4 (6,973)               variant=None method=lora lr=0.0002 seed=0 n_train=6973 steps=654 micro=8x4=32 rev=989aa79 resumed=None peak=10.3GiB smoke=False
+  Instruct LoRA 5e-4 (6,973)               variant=None method=lora lr=0.0005 seed=0 n_train=6973 steps=654 micro=8x4=32 rev=989aa79 resumed=None peak=10.3GiB smoke=False
+  Instruct LoRA 2e-4 Fallback B (26,962)   variant=fallback_b method=lora lr=0.0002 seed=0 n_train=26962 steps=2529 micro=8x4=32 rev=989aa79 resumed=None peak=10.5GiB smoke=False
+  Instruct FULL FT 5e-6 (6,962)            variant=gsm8k_filtered method=full lr=5e-06 seed=0 n_train=6962 steps=654 micro=8x4=32 rev=989aa79 resumed=checkpoint-327 peak=32.3GiB smoke=False
+  Instruct FULL FT 1e-5 (6,962)            variant=gsm8k_filtered method=full lr=1e-05 seed=0 n_train=6962 steps=654 micro=8x4=32 rev=989aa79 resumed=None peak=32.3GiB smoke=False
+  Instruct FULL FT 2e-5 (6,962)            variant=gsm8k_filtered method=full lr=2e-05 seed=0 n_train=6962 steps=654 micro=8x4=32 rev=989aa79 resumed=None peak=32.3GiB smoke=False
+  Instruct FULL FT 5e-5 (6,962)            variant=gsm8k_filtered method=full lr=5e-05 seed=0 n_train=6962 steps=654 micro=8x4=32 rev=989aa79 resumed=None peak=32.3GiB smoke=False
+=== 4. 13-word overlap screen for the filtered GSM8K training split (lowercase, whitespace tokens)
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /Users/seantan/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Dec  2 23:10:53 2026).
+  registered train rows: 6973; excluded by overlap filter: 11; kept: 6962
+  rows sharing a 13-word sequence with val/test (question or cleaned solution): 11 -> exactly the excluded rows
+  overlap remaining in the kept rows: 0
+
+
+verbatim.txt
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /Users/seantan/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Dec  2 23:10:53 2026).
+val base_bf16 chat near-verbatim (>=50%, >=90% of reference 8grams excluding question-only 8grams) 0 0
+val base_bf16 _plain0 near-verbatim (>=50%, >=90% of reference 8grams excluding question-only 8grams) 5 0
+val base_bf16 _4shot near-verbatim (>=50%, >=90% of reference 8grams excluding question-only 8grams) 4 1
+val variants/fallback_a/base_bf16 _plain0 near-verbatim (>=50%, >=90% of reference 8grams excluding question-only 8grams) 6 1
+val variants/fallback_a/base_bf16 _4shot near-verbatim (>=50%, >=90% of reference 8grams excluding question-only 8grams) 4 2
+val lora_lr5e-5_s0 chat near-verbatim (>=50%, >=90% of reference 8grams excluding question-only 8grams) 10 2
+val variants/gsm8k_filtered/full_lr5e-6_s0 chat near-verbatim (>=50%, >=90% of reference 8grams excluding question-only 8grams) 11 5
+val variants/fallback_b/lora_lr2e-4_s0 chat near-verbatim (>=50%, >=90% of reference 8grams excluding question-only 8grams) 4 1
+val untuned Instruct near-verbatim in any format, n any/number chat correct 8 8
+chat lost if near-verbatim or otherwise, correct denominators lora_lr5e-5_s0 1 8 91 414
+chat lost if near-verbatim or otherwise, correct denominators variants/gsm8k_filtered/full_lr5e-6_s0 0 8 101 414
+chat lost if near-verbatim or otherwise, correct denominators variants/fallback_b/lora_lr2e-4_s0 0 8 60 414
+test base_bf16 chat near-verbatim (>=50%, >=90% of reference 8grams excluding question-only 8grams) 0 0
+test base_bf16 _plain0 near-verbatim (>=50%, >=90% of reference 8grams excluding question-only 8grams) 15 9
+test base_bf16 _4shot near-verbatim (>=50%, >=90% of reference 8grams excluding question-only 8grams) 19 10
+test variants/fallback_a/base_bf16 _plain0 near-verbatim (>=50%, >=90% of reference 8grams excluding question-only 8grams) 18 6
+test variants/fallback_a/base_bf16 _4shot near-verbatim (>=50%, >=90% of reference 8grams excluding question-only 8grams) 15 5
+
+
+difficulty.txt
+Using the latest cached version of the dataset since openai/gsm8k couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'main' at /Users/seantan/.cache/huggingface/datasets/openai___gsm8k/main/0.0.0/740312add88f781978c0658806c59bc2815b9866 (last modified on Wed Dec  2 23:10:53 2026).
+untuned accuracies by number of annotations: <=2,3,4,>=5, correct/total val [(152, 169), (133, 160), (83, 99), (54, 72)]
+untuned accuracies by number of annotations: <=2,3,4,>=5, correct/total test [(347, 440), (281, 364), (197, 290), (137, 225)]
+val accuracy standardized to official-test distribution of annotations 0.8416951918891034
+test accuracy standardized to val distribution of annotations 0.7357755062179201
+raw-only numeric operator rows vs rest, correct/total base_bf16 [(np.int64(70), np.int64(84)), (np.int64(352), np.int64(416))]
+raw-only numeric operator rows vs rest, correct/total lora_lr5e-5_s0 [(np.int64(64), np.int64(84)), (np.int64(296), np.int64(416))]
+raw-only numeric operator rows vs rest, correct/total variants/gsm8k_filtered/full_lr5e-6_s0 [(np.int64(57), np.int64(84)), (np.int64(300), np.int64(416))]
+raw-only numeric operator rows vs rest, correct/total variants/fallback_b/lora_lr2e-4_s0 [(np.int64(61), np.int64(84)), (np.int64(334), np.int64(416))]
+
+
+finals.txt
+Counter({'verified': 20000})
+lost correct baseline extraction path lora_lr5e-5_s0 Counter({'boxed': 63, 'last': 26, 'hash': 3})
+lost correct baseline extraction path variants/gsm8k_filtered/full_lr5e-6_s0 Counter({'boxed': 72, 'last': 28, 'hash': 1})
+lost correct baseline extraction path variants/fallback_b/lora_lr2e-4_s0 Counter({'boxed': 40, 'last': 19, 'hash': 1})

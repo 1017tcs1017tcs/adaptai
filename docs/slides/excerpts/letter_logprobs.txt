@@ -1,0 +1,8 @@
+    for batch in make_batches([len(s) for s in sequences], max_tokens, max_batch):
+        hidden, mask = _hidden_states(lm, [sequences[i] for i in batch], pad_id)
+        last = (mask.sum(dim=1) - 1).to(hidden.device)
+        logits = head(hidden[torch.arange(len(batch), device=hidden.device), last]).float()
+        logprobs = torch.log_softmax(logits, dim=-1)[:, candidate_ids].cpu()
+        for row, i in enumerate(batch):
+            results[i] = logprobs[row].tolist()
+    return results  # type: ignore[return-value]

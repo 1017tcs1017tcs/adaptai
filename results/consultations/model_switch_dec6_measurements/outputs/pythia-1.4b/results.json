@@ -1,0 +1,223 @@
+{
+  "model": "EleutherAI/pythia-1.4b",
+  "revision": "fedc38a16eea3bd36a96b906d78d11d2ce18ed79",
+  "device": "mps",
+  "dtype": "torch.bfloat16",
+  "context_window": 2048,
+  "probe": {
+    "gsm8k": {
+      "val (from GSM8K train)": {
+        "n": 500,
+        "min_k20_mean": -7.19153522763745,
+        "token_logprob_mean": -2.7786146095809334,
+        "perplexity_of_mean_logprob": 16.096705272372258,
+        "auc_vs_GSM8K test": 0.51284,
+        "auc_ci95": [
+          0.4782949,
+          0.5492811
+        ],
+        "auc_mean_logprob_vs_GSM8K test": 0.520628
+      },
+      "other GSM8K train": {
+        "n": 500,
+        "min_k20_mean": -7.257149823741907,
+        "token_logprob_mean": -2.8188122760901644,
+        "perplexity_of_mean_logprob": 16.756936234232946,
+        "auc_vs_GSM8K test": 0.495788,
+        "auc_ci95": [
+          0.45664750000000004,
+          0.5325124999999999
+        ],
+        "auc_mean_logprob_vs_GSM8K test": 0.495236
+      },
+      "GSM8K test": {
+        "n": 500,
+        "min_k20_mean": -7.245513795201694,
+        "token_logprob_mean": -2.813299996024415,
+        "perplexity_of_mean_logprob": 16.664821423228222
+      }
+    },
+    "hellaswag": {
+      "HellaSwag train (ctx + gold ending)": {
+        "n": 500,
+        "min_k20_mean": -7.235698890673364,
+        "token_logprob_mean": -3.015585738584089,
+        "perplexity_of_mean_logprob": 20.40103711613403,
+        "auc_vs_HellaSwag val (ctx + gold ending)": 0.496136,
+        "auc_ci95": [
+          0.45860910000000005,
+          0.5294943999999999
+        ],
+        "auc_mean_logprob_vs_HellaSwag val (ctx + gold ending)": 0.463756
+      },
+      "HellaSwag val (ctx + gold ending)": {
+        "n": 500,
+        "min_k20_mean": -7.256010281042016,
+        "token_logprob_mean": -2.974812532820845,
+        "perplexity_of_mean_logprob": 19.585951182391472
+      }
+    },
+    "mmlu": {
+      "MMLU dev+val (14 registered subjects)": {
+        "n": 477,
+        "min_k20_mean": -7.76004644515572,
+        "token_logprob_mean": -2.8913088971819265,
+        "perplexity_of_mean_logprob": 18.016876413683732,
+        "auc_vs_MMLU test (sample)": 0.5196771488469601,
+        "auc_ci95": [
+          0.4836035639412998,
+          0.5547002096436059
+        ],
+        "auc_mean_logprob_vs_MMLU test (sample)": 0.5269517819706498
+      },
+      "MMLU test (sample)": {
+        "n": 500,
+        "min_k20_mean": -7.861751645510703,
+        "token_logprob_mean": -2.9478802058874947,
+        "perplexity_of_mean_logprob": 19.065495936249214
+      }
+    }
+  },
+  "timings_s": {
+    "probe": 93.3,
+    "hellaswag": 28.5,
+    "mmlu": 139.2,
+    "gsm8k4": 443.5,
+    "gsm8k": 249.1,
+    "perturb": 44.7
+  },
+  "hellaswag": {
+    "n": 500,
+    "accuracy": 0.498,
+    "ci95_wilson": [
+      0.45435606501666037,
+      0.5416744334574632
+    ],
+    "accuracy_sum": 0.404,
+    "accuracy_char_norm": 0.5,
+    "ci95_wilson_char_norm": [
+      0.45634046916507415,
+      0.5436595308349258
+    ],
+    "wall_time_s": 28.4
+  },
+  "mmlu": {
+    "per_subject_limit": 40,
+    "context_window": 2048,
+    "groups": {
+      "math": {
+        "n": 200,
+        "accuracy": 0.235,
+        "ci95_wilson": [
+          0.18157345326946356,
+          0.29841492986724655
+        ],
+        "pred_letter_share": [
+          6,
+          75,
+          114,
+          5
+        ]
+      },
+      "non_math": {
+        "n": 360,
+        "accuracy": 0.2722222222222222,
+        "ci95_wilson": [
+          0.2288277076456753,
+          0.32042669317050393
+        ],
+        "pred_letter_share": [
+          12,
+          148,
+          189,
+          11
+        ]
+      },
+      "all": {
+        "n": 560,
+        "accuracy": 0.25892857142857145,
+        "ci95_wilson": [
+          0.22437633909561366,
+          0.2967657689006747
+        ],
+        "pred_letter_share": [
+          18,
+          223,
+          303,
+          16
+        ]
+      }
+    },
+    "prompt_lengths_all_registered_items": {
+      "n": 3740,
+      "max": 3165,
+      "p95": 2369.0499999999997,
+      "n_over_context": 369,
+      "share_over_context": 0.09866310160427808,
+      "over_context_by_subject": {
+        "high_school_european_history": 165,
+        "high_school_us_history": 204
+      }
+    },
+    "sample_items_truncated": 80,
+    "wall_time_s": 136.4
+  },
+  "gsm8k": {
+    "4shot_plain": {
+      "n": 100,
+      "accuracy_flexible": 0.01,
+      "accuracy_strict": 0.01,
+      "hash_format_rate": 0.97,
+      "parse_failure_rate": 0.0,
+      "truncated_rate": 0.03,
+      "mean_output_tokens": 48.01,
+      "prompt_format": "4_shot_plain_text",
+      "correct": 1,
+      "ci95_wilson_flexible": [
+        0.0017673865655472645,
+        0.0544875247609346
+      ],
+      "wall_time_s": 443.4
+    },
+    "0shot_plain": {
+      "n": 100,
+      "accuracy_flexible": 0.03,
+      "accuracy_strict": 0.0,
+      "hash_format_rate": 0.0,
+      "parse_failure_rate": 0.11,
+      "truncated_rate": 0.59,
+      "mean_output_tokens": 336.99,
+      "prompt_format": "0_shot_plain_text",
+      "correct": 3,
+      "ci95_wilson_flexible": [
+        0.010254338223414816,
+        0.08452078080402699
+      ],
+      "wall_time_s": 249.0
+    }
+  },
+  "perturb": {
+    "val (from GSM8K train)": {
+      "n": 298,
+      "orig_min_k20_mean": -7.215336561025254,
+      "pert_min_k20_mean": -7.739592196510815,
+      "orig_logprob_mean": -2.779241239659536,
+      "pert_logprob_mean": -2.966102238237561,
+      "paired_delta_min_k20_mean": 0.5242556354855618,
+      "paired_delta_logprob_mean": 0.1868609985780248,
+      "share_orig_higher_min_k20": 0.9161073825503355,
+      "auc_orig_vs_pert_min_k20": 0.6699247781631458
+    },
+    "GSM8K test": {
+      "n": 295,
+      "orig_min_k20_mean": -7.226498089722437,
+      "pert_min_k20_mean": -7.746460664881149,
+      "orig_logprob_mean": -2.8003668850833563,
+      "pert_logprob_mean": -2.989539084801875,
+      "paired_delta_min_k20_mean": 0.5199625751587112,
+      "paired_delta_logprob_mean": 0.1891721997185192,
+      "share_orig_higher_min_k20": 0.8983050847457628,
+      "auc_orig_vs_pert_min_k20": 0.6689227233553576
+    }
+  }
+}

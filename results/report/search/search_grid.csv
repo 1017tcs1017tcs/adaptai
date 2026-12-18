@@ -1,0 +1,5 @@
+method,run_id,lr,val_loss,val_flexible_pct,val_strict_pct,selected,delta_pp,ci_low_pp,ci_high_pp
+full,full_lr5e-6_s0,5e-06,0.516276,71.4,71.4,True,-13.0,-17.4,-8.6
+full,full_lr1e-5_s0,1e-05,0.590499,67.8,67.8,False,-16.6,-21.2,-11.8
+full,full_lr2e-5_s0,2e-05,0.648835,63.2,63.0,False,-21.2,-25.8,-16.8
+full,full_lr5e-5_s0,5e-05,0.737386,55.0,55.0,False,-29.4,-34.0,-24.995

@@ -1,0 +1,8 @@
+# Fallback A with the stop-token fix (plan §8, Dec 3): the Base model's <|im_end|> embedding is shared with ~3,100
+# untrained tokens, so LoRA/QLoRA (frozen, tied embeddings) cannot learn to emit it. Training targets therefore end
+# with the Base model's native, trained <|endoftext|> instead. Applies to every method in this variant.
+# Evaluation already stops on both tokens. Select with ADAPTAI_VARIANT=fallback_a2.
+model:
+  id: Qwen/Qwen2.5-1.5B
+  revision: 8faed761d45a263340a0528343f099c05c9a4323
+end_of_turn: "<|endoftext|>"

@@ -1,0 +1,7 @@
+def clean_solution(answer: str) -> str:
+    """Training target: GSM8K solution without <<calculator>> annotations, ending in '#### N'."""
+    body, sep, _ = answer.rpartition("####")
+    if not sep:
+        raise ValueError(f"GSM8K answer has no '####': {answer[-80:]!r}")
+    body = _CALCULATOR.sub("", body).rstrip()
+    return f"{body}\n#### {format_number(gold_answer(answer))}"

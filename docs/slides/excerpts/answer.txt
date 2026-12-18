@@ -1,0 +1,6 @@
+def extract_flexible(text: str) -> float | None:
+    for extractor in (extract_strict, extract_boxed, last_number):
+        value = extractor(text)
+        if value is not None:
+            return value
+    return None

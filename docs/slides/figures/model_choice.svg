@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="849.6pt" height="324pt" viewBox="0 0 849.6 324" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 324
+L 849.6 324
+L 849.6 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <text style="font-size: 15px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #6b6b6b" x="21.24" y="42.3813" transform="rotate(-0 21.24 42.3813)">Model</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 15px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b6b6b" x="337.67352" y="42.3813" transform="rotate(-0 337.67352 42.3813)">Probe AUC</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 15px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6b6b6b" transform="translate(455.546738 33.4338)">GSM8K</text>
+    <text style="font-size: 15px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; fill: #6b6b6b" transform="translate(399.730331 51.3288)">zero- / four-shot</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 15px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #6b6b6b" x="621.65232" y="42.3813" transform="rotate(-0 621.65232 42.3813)">MMLU</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 15px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #6b6b6b" x="662.22072" y="42.3813" transform="rotate(-0 662.22072 42.3813)">Assessment</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="21.24" y="94.7142" transform="rotate(-0 21.24 94.7142)">Qwen2.5-1.5B-Instruct</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="337.67352" y="94.7142" transform="rotate(-0 337.67352 94.7142)">1.00</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="508.0608" y="94.7142" transform="rotate(-0 508.0608 94.7142)">—</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="621.65232" y="94.7142" transform="rotate(-0 621.65232 94.7142)">60.4%</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="662.22072" y="94.7142" transform="rotate(-0 662.22072 94.7142)">Original model</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="21.24" y="136.29636" transform="rotate(-0 21.24 136.29636)">Pythia-1.4B</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="337.67352" y="136.29636" transform="rotate(-0 337.67352 136.29636)">0.513</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="508.0608" y="136.29636" transform="rotate(-0 508.0608 136.29636)">3.0% / 1.0%</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="621.65232" y="136.29636" transform="rotate(-0 621.65232 136.29636)">25.9%</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="662.22072" y="136.29636" transform="rotate(-0 662.22072 136.29636)">Near chance</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="21.24" y="177.87852" transform="rotate(-0 21.24 177.87852)">TinyLlama v1.1</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="337.67352" y="177.87852" transform="rotate(-0 337.67352 177.87852)">0.533</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="508.0608" y="177.87852" transform="rotate(-0 508.0608 177.87852)">3.0% / 2.0%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="621.65232" y="177.87852" transform="rotate(-0 621.65232 177.87852)">26.8%</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="662.22072" y="177.87852" transform="rotate(-0 662.22072 177.87852)">Near chance</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="21.24" y="219.46068" transform="rotate(-0 21.24 219.46068)">SmolLM-1.7B</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="337.67352" y="219.46068" transform="rotate(-0 337.67352 219.46068)">0.519</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="508.0608" y="219.46068" transform="rotate(-0 508.0608 219.46068)">2.0% / 8.0%</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="621.65232" y="219.46068" transform="rotate(-0 621.65232 219.46068)">29.3%</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="662.22072" y="219.46068" transform="rotate(-0 662.22072 219.46068)">Weak MMLU math</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="21.24" y="261.04284" transform="rotate(-0 21.24 261.04284)">OLMo-1B-0724</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="337.67352" y="261.04284" transform="rotate(-0 337.67352 261.04284)">0.542</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="508.0608" y="261.04284" transform="rotate(-0 508.0608 261.04284)">8.0% / 11.0%</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="621.65232" y="261.04284" transform="rotate(-0 621.65232 261.04284)">31.1%</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="662.22072" y="261.04284" transform="rotate(-0 662.22072 261.04284)">Weak MMLU</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="21.24" y="302.796" transform="rotate(-0 21.24 302.796)">SmolLM2-1.7B</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="337.67352" y="302.796" transform="rotate(-0 337.67352 302.796)">0.609</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="508.0608" y="302.796" transform="rotate(-0 508.0608 302.796)">6.0% / 29.0%</text>
+   </g>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #1a1a1a" x="621.65232" y="302.796" transform="rotate(-0 621.65232 302.796)">50.9%</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'Helvetica Neue', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #1a1a1a" x="662.22072" y="302.796" transform="rotate(-0 662.22072 302.796)">Selected</text>
+   </g>
+  </g>
+ </g>
+</svg>

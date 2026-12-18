@@ -1,0 +1,24 @@
+{
+  "task": "hellaswag",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "baseline": true,
+  "n": 10042,
+  "accuracy": 0.6696873132842064,
+  "accuracy_sum": 0.507966540529775,
+  "accuracy_char_norm": 0.682832105158335,
+  "wall_time_s": 91.3,
+  "meta": {
+    "timestamp": "2026-12-03T19:12:05+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "host": "adaptai-a100",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "device": "cuda",
+    "limit": null,
+    "evidence_path": "results/base_bf16/eval/hellaswag/metrics.json"
+  }
+}

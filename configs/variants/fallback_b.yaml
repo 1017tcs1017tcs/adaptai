@@ -1,0 +1,9 @@
+# S4.3: Instruct LoRA with the filtered GSM8K + MetaMathQA training mixture.
+metamath:
+  id: meta-math/MetaMathQA
+  revision: aa4f34d3d2d3231299b5b03d9b3e5a20da45aa18
+  filename: MetaMathQA-395K.json
+  sha256: fb39a5d8c05c042ece92eae37dfd5ea414a5979df2bf3ad3b86411bef8205725
+  sample_size: 20000
+  sample_seed: 42
+  manifest: data/splits/fallback_b.json

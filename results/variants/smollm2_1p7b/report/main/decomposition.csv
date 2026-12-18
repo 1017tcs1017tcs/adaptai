@@ -1,0 +1,13 @@
+outcome,component,delta_pp,ci_low_pp,ci_high_pp
+gsm8k_flexible,compression,-2.42608,-4.094011,-0.75815
+gsm8k_flexible,finetuning,29.138236,26.560526,31.741218
+gsm8k_flexible,total,26.712156,24.109174,29.441496
+mmlu_math,compression,-6.766917,-9.774436,-3.759398
+mmlu_math,finetuning,1.942356,-1.347118,5.137845
+mmlu_math,total,-4.824561,-7.957393,-1.785714
+mmlu_non_math,compression,-6.801196,-8.557549,-5.119581
+mmlu_non_math,finetuning,2.279522,0.822123,3.77429
+mmlu_non_math,total,-4.521674,-6.103637,-2.914798
+hellaswag,compression,-0.597491,-1.015734,-0.179247
+hellaswag,finetuning,1.181704,0.770099,1.586752
+hellaswag,total,0.584213,0.119498,1.045608

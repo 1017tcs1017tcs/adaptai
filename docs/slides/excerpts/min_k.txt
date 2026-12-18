@@ -1,0 +1,3 @@
+def min_k(lps, k=0.2):
+    lps = sorted(lps)
+    return float(np.mean(lps[: max(1, int(round(k * len(lps))))]))

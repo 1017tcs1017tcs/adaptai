@@ -1,0 +1,27 @@
+{
+  "task": "hellaswag",
+  "model": "/home/seantan/adaptai/models/variants/smollm2_1p7b/lora_lr1e-4_s3/model",
+  "revision": null,
+  "baseline": false,
+  "model_form": "bf16",
+  "adapter": null,
+  "n": 10042,
+  "accuracy": 0.7135032861979685,
+  "accuracy_sum": 0.5399322844054969,
+  "accuracy_char_norm": 0.7224656442939653,
+  "wall_time_s": 91.2,
+  "meta": {
+    "timestamp": "2026-12-07T07:59:01+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "host": "adaptai-a100",
+    "variant": "smollm2_1p7b",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "device": "cuda",
+    "limit": null,
+    "evidence_path": "results/variants/smollm2_1p7b/lora_lr1e-4_s3/eval/hellaswag/metrics.json"
+  }
+}

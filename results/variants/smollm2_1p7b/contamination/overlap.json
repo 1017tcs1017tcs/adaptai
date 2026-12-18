@@ -1,0 +1,172 @@
+{
+  "variant": "smollm2_1p7b",
+  "training_rows": 6962,
+  "training_sha256": "7e42afdf00226a9c6759021e91e679e5761e63fc24f1bd265da90a4edbf0be02",
+  "excluded_train_positions": [
+    1161,
+    3730,
+    3948,
+    4778,
+    4975,
+    5120,
+    5640,
+    5730,
+    5827,
+    5871,
+    6158
+  ],
+  "positions": "zero-based in original train split",
+  "eval_items": "test question plus each MMLU choice, preprocessed HellaSwag context plus each ending",
+  "revisions": {
+    "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+    "mmlu": "c30699e8356da336a370243923dbaf21066bb9fe",
+    "hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76"
+  },
+  "shared_13gram": "13 consecutive lowercase whitespace-separated words, raw and cleaned GSM8K answers",
+  "near_question": "GSM8K only, Jaccard >= 0.80 on lowercase word bigram sets, excluding exact matches",
+  "checks": {
+    "gsm8k_val": {
+      "n": 500,
+      "flagged": [],
+      "matches_to_excluded_rows": [
+        {
+          "index": 191,
+          "shared_13gram": [
+            1161
+          ]
+        },
+        {
+          "index": 256,
+          "shared_13gram": [
+            5827
+          ]
+        },
+        {
+          "index": 356,
+          "shared_13gram": [
+            4975
+          ]
+        },
+        {
+          "index": 399,
+          "shared_13gram": [
+            4778,
+            6158
+          ]
+        }
+      ]
+    },
+    "gsm8k_test": {
+      "n": 1319,
+      "flagged": [],
+      "matches_to_excluded_rows": [
+        {
+          "index": 18,
+          "shared_13gram": [
+            5640
+          ]
+        },
+        {
+          "index": 602,
+          "shared_13gram": [
+            3948,
+            5730
+          ]
+        },
+        {
+          "index": 632,
+          "shared_13gram": [
+            5120
+          ]
+        },
+        {
+          "index": 704,
+          "shared_13gram": [
+            3730
+          ]
+        },
+        {
+          "index": 712,
+          "shared_13gram": [
+            5871
+          ]
+        }
+      ]
+    },
+    "abstract_algebra": {
+      "n": 100,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "college_mathematics": {
+      "n": 100,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "elementary_mathematics": {
+      "n": 378,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "high_school_mathematics": {
+      "n": 270,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "high_school_statistics": {
+      "n": 216,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "high_school_european_history": {
+      "n": 165,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "high_school_us_history": {
+      "n": 204,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "high_school_world_history": {
+      "n": 237,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "prehistory": {
+      "n": 324,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "anatomy": {
+      "n": 135,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "college_biology": {
+      "n": 144,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "high_school_biology": {
+      "n": 310,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "high_school_psychology": {
+      "n": 545,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "professional_psychology": {
+      "n": 612,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    },
+    "hellaswag": {
+      "n": 10042,
+      "flagged": [],
+      "matches_to_excluded_rows": []
+    }
+  }
+}

@@ -1,0 +1,10 @@
+def select(rows: list[dict[str, Any]], max_trials: int) -> dict[str, Any]:
+    best = min(rows, key=lambda r: (-r["val_acc_flexible"], r["val_loss"]))
+    lrs = [r["lr"] for r in rows]
+    edge = None
+    if len(rows) < max_trials:
+        if best["lr"] == min(lrs):
+            edge = {"side": "low", "suggested_lr": best["lr"] / 2}
+        elif best["lr"] == max(lrs):
+            edge = {"side": "high", "suggested_lr": best["lr"] * 2}
+    return {"best": best, "n_trials": len(rows), "edge_extension": edge}

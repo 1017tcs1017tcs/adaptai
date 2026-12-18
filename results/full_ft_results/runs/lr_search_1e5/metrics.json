@@ -1,0 +1,27 @@
+{
+  "train_runtime": 319.9402,
+  "train_samples_per_second": 2.5,
+  "train_steps_per_second": 0.625,
+  "total_flos": 1337789623056384.0,
+  "train_loss": 0.3915552747249603,
+  "epoch": 0.1147282374874516,
+  "peak_gpu_memory_gib": 19.532167434692383,
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "trainable_parameters": 1543714304,
+  "configuration": {
+    "pilot": false,
+    "train_data": "data/gsm8k_final/train",
+    "val_data": "data/gsm8k_final/validation",
+    "seed": 42,
+    "lr": 1e-05,
+    "epochs": 3,
+    "max_length": 768,
+    "accum": 4,
+    "max_steps": 200,
+    "save_steps": 200,
+    "output": "runs/lr_search_1e5",
+    "resume": null,
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "search": true
+  }
+}

@@ -1,0 +1,120 @@
+# Outline-based preview. The talk follows the three acts in docs/slides/slides.yaml.
+slides:
+  - layout: title
+    project: AdaptAI
+    title: "Teaching small language models\ngrade-school math"
+    authors: Sean Tan
+    course: COMS 4995 · Foundational Model Engineering · Fall 2026
+    notes: How much math can a small language model learn from worked examples? We compare the gain from updating all weights with the gain from training adapters, then measure what happens to other tasks.
+    sources: [docs/slides/slides.yaml]
+
+  - layout: two-column
+    title: What changes when a model learns math?
+    left:
+      title: Learning
+      text: How much of the full fine-tuning gain on GSM8K do low-rank adapters recover?
+    right:
+      title: Forgetting
+      text: After math training, how does accuracy change on MMLU questions and HellaSwag sentence completions?
+    notes: The registered comparison covers GSM8K math problems, MMLU subject knowledge, and HellaSwag commonsense completion. The protocol specifies both uncertainty intervals and a minimum difference relative to the range across seeds.
+    sources: [configs/base.yaml, configs/mmlu_subjects.yaml]
+
+  - layout: table
+    title: Three ways to adapt the same model
+    subtitle: Each method uses the same examples and optimizer family.
+    headers: [Method, Frozen base, Trainable parameters]
+    rows:
+      - [Full FT, None, All model weights]
+      - [LoRA, bf16 weights, Low-rank adapters]
+      - [QLoRA, NF4 weights, Low-rank adapters]
+    widths: [2.4, 3.5, 5.0]
+    notes: Full fine-tuning changes all model weights. LoRA freezes the original model and trains low-rank updates. QLoRA fits the same adapter design to a frozen four-bit base. The optimizer works in full precision for each method.
+    sources: [configs/base.yaml, configs/variants/smollm2_1p7b.yaml]
+
+  - layout: figure
+    title: Every tuned Qwen model lost test accuracy
+    figure: qwen_test
+    subtitle: Qwen2.5-1.5B-Instruct on the official GSM8K test set
+    caption: QLoRA uses the HF reference. All other tuned runs use vLLM.
+    notes: This exploratory check used the current validation-best runs before the learning rates were frozen. Even adding MetaMathQA to the training set left LoRA below the untuned Qwen model. The high validation baseline came from a held-out portion of the original training split and was exposure-sensitive.
+    sources: [results/variants/gsm8k_filtered/prefreeze_test_check.json]
+
+  - layout: code
+    title: The exposure probe scores low-probability tokens
+    subtitle: Min-K averages the log probabilities of the least likely tokens in each example.
+    excerpt: min_k
+    notes: We compare the score distributions for held-out GSM8K training questions and official test questions. A high AUC means the probe can distinguish the two groups. This is evidence of differential exposure and does not establish the contents of a model’s pretraining corpus.
+    sources: [results/contamination/instruct_minK.json]
+
+  - layout: figure
+    title: SmolLM2 led the replacement candidates on MMLU
+    figure: model_choice
+    subtitle: Five replacement candidates and the original Qwen reference
+    caption: Candidate audit subsets. AUC measures separation between held-out training questions and test questions.
+    notes: The capability screen covers 560 MMLU questions and 100 GSM8K test problems, using plain prompts. The Qwen reference uses those same subsets, so its zero-shot plain score differs from its official chat evaluation. Smaller AUC means weaker separation in this probe. The selected SmolLM2 base had a modest exposure signal and a usable four-shot math baseline. Generation caps varied by model.
+    sources: [results/consultations/model_switch_dec6_measurements/outputs/*/results.json]
+
+  - layout: figure
+    title: The LoRA pilot cleared both validation baselines
+    figure: smol_pilot
+    subtitle: SmolLM2-1.7B on the held-out GSM8K training questions
+    caption: The registered pilot gate used the zero-shot comparison. Four-shot prompting was a secondary reference.
+    notes: The pilot learned from worked solutions and then generated answers without demonstrations. Comparing it to the four-shot baseline shows how much of the apparent zero-shot improvement could already be accessed through prompting. This pilot uses seed zero.
+    sources: [results/variants/smollm2_1p7b/pilot_gate.json]
+
+  - layout: figure
+    title: Validation selected a learning rate for each method
+    figure: lr_search
+    subtitle: Seed-zero trials on the same held-out GSM8K questions
+    caption: Circles mark the selected rates. Ties in validation accuracy go to the run with lower validation loss.
+    notes: Each point is a complete training trial evaluated on validation data. Full fine-tuning favored a smaller update size than either adapter method. We froze the selected rates before evaluating the final seeds.
+    sources: [results/variants/smollm2_1p7b/search_summary.csv, configs/variants/smollm2_1p7b.selected_lrs.yaml]
+
+  - layout: code
+    title: A flexible parser scores the generated answer
+    subtitle: GSM8K uses the numeric answer at the end of a worked solution.
+    excerpt: answer
+    notes: The extractor first looks for a strict final answer line, then a boxed answer, then the last number. We also report strict accuracy and parse failures. This matters when interpreting gains from a base model that initially struggles with answer formatting.
+    sources: [src/adaptai/eval_gsm8k.py]
+
+  - layout: figure
+    title: All three methods beat the four-shot test baseline
+    figure: main_learning
+    subtitle: SmolLM2-1.7B on the official GSM8K test set
+    caption: Points show individual seeds. Bar tops show means. Both reference lines use the untuned bf16 model in vLLM.
+    notes: Each method contributes three independently trained models evaluated on the same questions. The raw accuracy ranking is descriptive. None of the pairwise GSM8K differences met the registered real-difference rule. Prompting alone accounts for part of the gap above the zero-shot base.
+    sources: [results/variants/smollm2_1p7b/report/main/summary.json, results/variants/smollm2_1p7b/base_bf16/eval/gsm8k_test_4shot/metrics.json]
+
+  - layout: figure
+    title: QLoRA gained on GSM8K and lost on non-math MMLU
+    figure: learning_forgetting
+    subtitle: Change from untuned bf16 on GSM8K and MMLU non-math
+    caption: Each tuned point is one seed. GSM8K uses engine-matched bf16 references. The horizontal axis has a break.
+    notes: Full fine-tuning and LoRA retained more non-math accuracy than QLoRA. The untuned NF4 base is the gray diamond. Its loss before any adapter training motivates separating the effect of quantization from the effect of fine-tuning.
+    sources: [results/variants/smollm2_1p7b/report/main/summary.json]
+
+  - layout: figure
+    title: Compression accounted for the non-math loss
+    figure: qlora_decomposition
+    subtitle: Changes before and after fitting the QLoRA adapter
+    caption: Compression compares untuned NF4 with bf16. Fine-tuning compares QLoRA with its own untuned NF4 base.
+    notes: The MMLU non-math score fell when the base was compressed. Fitting the adapter recovered some of that loss. The two components sum to the end-to-end change. Both panels use percentage points, with separate scales to show the size of each component.
+    sources: [results/variants/smollm2_1p7b/report/main/decomposition.csv]
+
+  - layout: figure
+    title: Adapters used less memory and took longer per step
+    figure: training_cost
+    subtitle: Controlled SmolLM2 training benchmark on one A100
+    caption: Same padded sequence length and effective batch for all methods. Memory is peak allocated GPU memory.
+    notes: Three repetitions used identical padded inputs, with warmup steps excluded from the timing. The memory figure uses allocated bytes, converted to GiB. These are controlled step measurements rather than whole-run wall-clock times or dollar charges.
+    sources: [results/variants/smollm2_1p7b/bench/train_full.json, results/variants/smollm2_1p7b/bench/train_lora.json, results/variants/smollm2_1p7b/bench/train_qlora.json]
+
+  - layout: statement
+    title: What the study establishes
+    claim: Both adapter methods recovered most of the GSM8K gain from full fine-tuning.
+    lines:
+      - The confidence intervals support the preregistered recovery threshold for both adapters.
+      - The interval for the QLoRA–LoRA gap extends beyond the equivalence margin.
+      - QLoRA saved the most GPU memory and had the largest MMLU non-math loss.
+    notes: The results support recovery of at least 80 percent of the full fine-tuning gain. Equivalence between LoRA and QLoRA remains unresolved under the registered two-point margin. The ordering depends on the outcome and the hardware measurement. This comparison covers one base model and this training dataset.
+    sources: [results/variants/smollm2_1p7b/report/main/summary.json]

@@ -1,0 +1,115 @@
+{
+  "method": "lora",
+  "model": "HuggingFaceTB/SmolLM2-1.7B",
+  "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "device": "cuda",
+  "cpu_smoke": false,
+  "seed": 0,
+  "sequence_length": 512,
+  "micro_batch": 8,
+  "grad_accum": 4,
+  "effective_batch": 32,
+  "full_memory_fallback": false,
+  "warmup_steps": 10,
+  "timed_steps": 50,
+  "repetitions": 3,
+  "optimizer": "adamw_torch_fused",
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "epsilon": 1e-08,
+  "weight_decay": 0.0,
+  "max_grad_norm": 1.0,
+  "lr": 0.0001,
+  "lr_source": "selected_lrs",
+  "lr_scheduler_type": "cosine",
+  "lr_warmup_steps": 2,
+  "bf16": true,
+  "gradient_checkpointing": true,
+  "gradient_checkpointing_kwargs": {
+    "use_reentrant": false
+  },
+  "dataset": {
+    "id": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "filter": {
+      "manifest": "data/splits/fallback_b.json",
+      "size": 6962,
+      "training_sha256": "7e42afdf00226a9c6759021e91e679e5761e63fc24f1bd265da90a4edbf0be02"
+    },
+    "first_train_rows": 1920,
+    "prompt_format": "plain"
+  },
+  "tokens_counted": "padded input positions per optimizer update, including masked positions",
+  "adapter": {
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "dtype": "float32",
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "quantization": null,
+  "trainable_params": 18087936,
+  "total_params": 1729464320,
+  "artifact_bytes": 75926410,
+  "artifact_contents": "unmerged adapter and tokenizer",
+  "runs": [
+    {
+      "elapsed_s": 111.77470885100047,
+      "sec_per_step": 2.2354941770200094,
+      "tokens_per_s": 7329.028260695554,
+      "peak_allocated_bytes": 6584144384,
+      "peak_reserved_bytes": 7793016832
+    },
+    {
+      "elapsed_s": 111.97245921699869,
+      "sec_per_step": 2.2394491843399735,
+      "tokens_per_s": 7316.084738412499,
+      "peak_allocated_bytes": 6584144384,
+      "peak_reserved_bytes": 7709130752
+    },
+    {
+      "elapsed_s": 111.97536060099992,
+      "sec_per_step": 2.2395072120199986,
+      "tokens_per_s": 7315.895171965935,
+      "peak_allocated_bytes": 6584144384,
+      "peak_reserved_bytes": 7709130752
+    }
+  ],
+  "summary": {
+    "sec_per_step": {
+      "mean": 2.2381501911266604,
+      "sample_std": 0.002300358668547037
+    },
+    "tokens_per_s": {
+      "mean": 7320.336057024663,
+      "sample_std": 7.528265892727836
+    },
+    "peak_allocated_bytes": 6584144384,
+    "peak_reserved_bytes": 7793016832
+  },
+  "meta": {
+    "timestamp": "2026-12-07T09:07:21+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.20.2",
+    "host": "adaptai-a100",
+    "variant": "smollm2_1p7b",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "cuda_version": "12.8",
+    "accelerate": "1.15.0",
+    "peft": "0.21.3",
+    "evidence_path": "results/variants/smollm2_1p7b/bench/train_lora.json"
+  }
+}

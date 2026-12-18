@@ -1,0 +1,145 @@
+{
+  "what": "Owner-approved pre-freeze look at the official GSM8K test (plan §8, Dec 6, 12:35 p.m.): each method's current val-best seed-0 run vs the untuned bf16 base. Not the registered gate (LRs not frozen; searches incomplete).",
+  "command": "PYTHONPATH=src .venv/bin/python -m adaptai.stats paired --a <a> --b <b> --json (B = 10,000 paired resamples of the 1,319 questions, RNG seed 2026); gained/lost counted from predictions.jsonl (correct_flexible)",
+  "rule": "improves = 95% CI lower bound > 0",
+  "runs": {
+    "full": "full_lr5e-6_s0 (val 71.4%), vLLM",
+    "lora": "lora_lr5e-5_s0 (val 71.0%), vLLM",
+    "qlora": "qlora_lr5e-5_s0 (val 67.8% as trained, vs 66.0% for qlora_lr1e-4_s0; the only QLoRA runs with a finished val eval), NF4 base + unmerged adapter, HF generate batch 32 (.venv-train)",
+    "fallback_b": "fallback_b/lora_lr2e-4_s0, vLLM (secondary, exploratory)"
+  },
+  "comparisons": [
+    {
+      "label": "Full FT 5e-6 vs bf16 vLLM",
+      "a": "results/variants/gsm8k_filtered/full_lr5e-6_s0/eval/gsm8k_test_prefreeze",
+      "b": "results/base_bf16/eval/gsm8k_test",
+      "n": 1319,
+      "a_correct": 761,
+      "b_correct": 962,
+      "a_pct": 57.695223654283545,
+      "b_pct": 72.93404094010614,
+      "delta_pp": -15.238817285822591,
+      "ci_pp": [
+        -18.119787717968137,
+        -12.357846853677035
+      ],
+      "gained": 100,
+      "lost": 301,
+      "improves": false,
+      "primary": true,
+      "metric": "flexible",
+      "n_boot": 10000,
+      "rng_seed": 2026
+    },
+    {
+      "label": "LoRA 5e-5 vs bf16 vLLM",
+      "a": "results/variants/gsm8k_filtered/lora_lr5e-5_s0/eval/gsm8k_test_prefreeze",
+      "b": "results/base_bf16/eval/gsm8k_test",
+      "n": 1319,
+      "a_correct": 788,
+      "b_correct": 962,
+      "a_pct": 59.74222896133434,
+      "b_pct": 72.93404094010614,
+      "delta_pp": -13.191811978771796,
+      "ci_pp": [
+        -15.996967399545092,
+        -10.460576194086435
+      ],
+      "gained": 104,
+      "lost": 278,
+      "improves": false,
+      "primary": true,
+      "metric": "flexible",
+      "n_boot": 10000,
+      "rng_seed": 2026
+    },
+    {
+      "label": "QLoRA 5e-5 (as trained) vs bf16 HF",
+      "a": "results/variants/gsm8k_filtered/qlora_lr5e-5_s0/eval/gsm8k_test_prefreeze",
+      "b": "results/base_bf16/eval/gsm8k_test_hf",
+      "n": 1319,
+      "a_correct": 722,
+      "b_correct": 960,
+      "a_pct": 54.73843821076573,
+      "b_pct": 72.78241091736164,
+      "delta_pp": -18.043972706595913,
+      "ci_pp": [
+        -20.924943138741448,
+        -15.163002274450331
+      ],
+      "gained": 90,
+      "lost": 328,
+      "improves": false,
+      "primary": true,
+      "metric": "flexible",
+      "n_boot": 10000,
+      "rng_seed": 2026
+    },
+    {
+      "label": "QLoRA 5e-5 (as trained) vs bf16 vLLM",
+      "a": "results/variants/gsm8k_filtered/qlora_lr5e-5_s0/eval/gsm8k_test_prefreeze",
+      "b": "results/base_bf16/eval/gsm8k_test",
+      "n": 1319,
+      "a_correct": 722,
+      "b_correct": 962,
+      "a_pct": 54.73843821076573,
+      "b_pct": 72.93404094010614,
+      "delta_pp": -18.19560272934041,
+      "ci_pp": [
+        -21.076573161485967,
+        -15.23881728582258
+      ],
+      "gained": 92,
+      "lost": 332,
+      "improves": false,
+      "primary": false,
+      "metric": "flexible",
+      "n_boot": 10000,
+      "rng_seed": 2026
+    },
+    {
+      "label": "Fallback B (secondary) vs bf16 vLLM",
+      "a": "results/variants/fallback_b/lora_lr2e-4_s0/eval/gsm8k_test_prefreeze",
+      "b": "results/base_bf16/eval/gsm8k_test",
+      "n": 1319,
+      "a_correct": 879,
+      "b_correct": 962,
+      "a_pct": 66.64139499620924,
+      "b_pct": 72.93404094010614,
+      "delta_pp": -6.292645943896891,
+      "ci_pp": [
+        -8.870356330553452,
+        -3.7907505686125775
+      ],
+      "gained": 114,
+      "lost": 197,
+      "improves": false,
+      "primary": false,
+      "metric": "flexible",
+      "n_boot": 10000,
+      "rng_seed": 2026
+    },
+    {
+      "label": "Engine gap: bf16 HF vs bf16 vLLM",
+      "a": "results/base_bf16/eval/gsm8k_test_hf",
+      "b": "results/base_bf16/eval/gsm8k_test",
+      "n": 1319,
+      "a_correct": 960,
+      "b_correct": 962,
+      "a_pct": 72.78241091736164,
+      "b_pct": 72.93404094010614,
+      "delta_pp": -0.15163002274449777,
+      "ci_pp": [
+        -1.4404852160727732,
+        1.0614101592115288
+      ],
+      "gained": 34,
+      "lost": 36,
+      "improves": false,
+      "primary": false,
+      "metric": "flexible",
+      "n_boot": 10000,
+      "rng_seed": 2026
+    }
+  ]
+}

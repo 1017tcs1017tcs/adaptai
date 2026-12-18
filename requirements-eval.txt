@@ -1,0 +1,7 @@
+# Evaluation environment (.venv-eval). vLLM resolves its own torch and transformers versions.
+# setup_vm.sh writes the resolved versions to requirements-eval.lock after the first install (S0.3).
+vllm
+datasets==5.2.0
+numpy
+scipy
+PyYAML

@@ -1,0 +1,16 @@
+outcome,task,a,b,n_seeds_a,n_seeds_b,delta_pp,ci_low_pp,ci_high_pp,seed_range_a_pp,seed_range_b_pp,beyond_seed_range,ci_excludes_zero,result
+gsm8k_flexible,gsm8k_test,full,lora,,,,,,,,,,n/a
+gsm8k_flexible,gsm8k_test,full,qlora,,,,,,,,,,n/a
+gsm8k_flexible,gsm8k_test,qlora,lora,,,,,,,,,,n/a
+mmlu_non_math,mmlu,full,lora,,,,,,,,,,n/a
+mmlu_non_math,mmlu,full,qlora,,,,,,,,,,n/a
+mmlu_non_math,mmlu,qlora,lora,,,,,,,,,,n/a
+hellaswag,hellaswag,full,lora,,,,,,,,,,n/a
+hellaswag,hellaswag,full,qlora,,,,,,,,,,n/a
+hellaswag,hellaswag,qlora,lora,,,,,,,,,,n/a
+mmlu_math,mmlu,full,lora,,,,,,,,,,n/a
+mmlu_math,mmlu,full,qlora,,,,,,,,,,n/a
+mmlu_math,mmlu,qlora,lora,,,,,,,,,,n/a
+mmlu_college_math,mmlu,full,lora,,,,,,,,,,n/a
+mmlu_college_math,mmlu,full,qlora,,,,,,,,,,n/a
+mmlu_college_math,mmlu,qlora,lora,,,,,,,,,,n/a

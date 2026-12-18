@@ -1,0 +1,791 @@
+# Ordered main talk and Q&A backup. Double braces bind fields to repository results.
+main_note_limit: 900
+verified_values:
+  q_val: 84.4%
+  q_test: 72.9%
+  q_strict: 1.6%
+  q_val_gap: '11.5'
+  q_gap_ci: '[7.5, 15.4]'
+  q_reweighted: 73.6%
+  q_probe: '1.00'
+  q_tuning_range: −13.2 to −18.0
+  s_val: 8.8%
+  s_test: 8.8%
+  s_probe: '0.615'
+  train_n: '6,962'
+  val_n: '500'
+  test_n: '1,319'
+  methods: 3
+  seeds: 3
+  main_runs: 9
+  epochs: 3
+  batch: 32
+  rank: 16
+  targets: 7
+  recovery_target: 80%
+  equivalence_margin: 2
+  bootstrap_draws: '10,000'
+  gsm8k_flexible_n: '1,319'
+  mmlu_math_n: '1,064'
+  mmlu_non_math_n: '2,676'
+  hellaswag_n: '10,042'
+  mmlu_non_math_comparison: '+0.9 [+0.1, +1.7]'
+  hellaswag_comparison: '−0.5 [−0.8, −0.2]'
+  hellaswag_range: 0.5 to 1.0
+  test_mean_range: 35.0 to 36.8
+  lora_recovery: 97%
+  qlora_recovery: 95%
+  lora_ci: '[89%, 106%]'
+  qlora_ci: '[87%, 105%]'
+  full_gain: '+28.0'
+  lora_gain: '+27.2'
+  qlora_gain: '+26.7'
+  full_nonmath: '+0.3'
+  lora_nonmath: −0.6
+  qlora_nonmath: −4.5
+  compression: −6.8
+  compression_ci: '[−8.6, −5.1]'
+  finetuning: '+2.3'
+  finetuning_ci: '[+0.8, +3.8]'
+  project_hours: '25.88'
+  project_spend: $57.71
+  full_weights: 1.71B
+  weights: 18.1M
+  full_gib: '31.4'
+  lora_gib: '6.1'
+  qlora_gib: '4.7'
+  lora_memory: '5.1'
+  qlora_memory: '6.8'
+  lora_slower: 16%
+  qlora_slower: 49%
+  size_ratio: 45
+  full_file: '3.43'
+  adapter_mb: 76
+slides:
+  - story: Slide 1
+    layout: title
+    project: AdaptAI
+    title: |-
+      Comparing full fine-tuning,
+      LoRA, and QLoRA
+    subtitle: What a 1.7B model learns, forgets, and costs on a single GPU
+    authors: Sean Tan
+    course: COMS 4995 · December 9, 2026
+    notes: 'Hi everyone. We compared three ways to fine-tune a small language model on math word problems: full
+      fine-tuning, LoRA and QLoRA. We measured what each one learns, what it forgets, and what it costs on a
+      single GPU.'
+    sources:
+      - ../4995 project/COMS_4995_Topic_9_Project_Abstract_AdaptAI (1).pdf (title and course)
+      - output/pdf/AdaptAI_Final_Report.pdf
+
+  - story: Slide 2
+    layout: statement
+    title: Can adapters learn as much and forget less?
+    subtitle: 'Why it matters: fully fine-tuning a 1.7B model needed {{full_gib}} GiB of GPU memory and a {{full_file}}
+      GB copy per task. LoRA needed {{lora_gib}} GiB and {{adapter_mb}} MB.'
+    notes: >-
+      Fully fine-tuning a 1.7 billion parameter model needed 31.4 GiB of memory and a 3.43 gigabyte copy per
+      task. LoRA needed 6.1 GiB and a 76 megabyte file. Can an adapter keep at least 80 percent of full
+      fine-tuning's math gain? And does it forget less outside math? The result to remember: adapters kept 95
+      to 97 percent of the gain with five to seven times less memory, and no method showed detectable
+      forgetting from fine-tuning.
+    sources:
+      - configs/base.yaml
+      - results/variants/smollm2_1p7b/bench/train_full.json
+      - results/variants/smollm2_1p7b/bench/train_lora.json
+      - results/variants/smollm2_1p7b/report/main/summary.json
+    claim: 'Result to remember: adapters kept 95–97% of full fine-tuning''s math gain with 5–7× less memory.'
+    lines:
+      - |-
+        H1, learning: keep at least 80% of the gain.
+        Supported: LoRA {{lora_recovery}} {{lora_ci}}, QLoRA {{qlora_recovery}} {{qlora_ci}}.
+      - |-
+        H2, forgetting: adapters forget less.
+        Not supported: no method showed detectable forgetting from fine-tuning.
+
+  - story: Background
+    title: The three methods differ in what they train and store
+    subtitle: LoRA adds a small rank-16 update (BA) beside each frozen weight matrix W, in all seven linear
+      layers of every block. A point is one percentage point of accuracy.
+    notes: >-
+      Full fine-tuning updates all 1.71 billion weights in 16-bit bf16. LoRA freezes them and learns a small
+      low-rank update next to each weight matrix, 18.1 million weights, about one percent. QLoRA trains the
+      same adapters on a frozen 4-bit NF4 base to save memory. That compression can cost accuracy before
+      training even starts.
+    layout: table
+    headers:
+      - Method
+      - Trains
+      - Base weights
+      - Saved per task
+    rows:
+      - - Full FT
+        - All {{full_weights}} weights
+        - Updated (bf16, 16-bit)
+        - '{{full_file}} GB'
+      - - LoRA
+        - '{{weights}} adapter weights, about 1%'
+        - Frozen bf16
+        - '{{adapter_mb}} MB'
+      - - QLoRA
+        - The same {{weights}}
+        - Frozen NF4 (4-bit)
+        - '{{adapter_mb}} MB'
+    widths:
+      - 1.95
+      - 4.46
+      - 3.1
+      - 2.42
+    row_height: 0.9
+    table_size: 19
+    sources:
+      - results/variants/smollm2_1p7b/bench/train_{full,lora,qlora}.json (trainable weights, quantization, artifacts
+        and rank-16 target modules)
+
+  - story: Slide 3
+    layout: table
+    title: We trained SmolLM2-1.7B on GSM8K and measured three things
+    headers:
+      - Benchmark
+      - What the model does
+      - Role
+      - Questions
+    rows:
+      - - GSM8K test
+        - Solves grade-school math word problems.
+        - Learning
+        - 1,319
+      - - MMLU math
+        - Answers questions across five math subjects.
+        - Transfer
+        - 1,064
+      - - MMLU non-math
+        - Answers questions across nine other subjects.
+        - Forgetting
+        - 2,676
+      - - HellaSwag validation
+        - Chooses a plausible ending for an everyday situation.
+        - Forgetting
+        - 10,042
+    widths:
+      - 3
+      - 5.5
+      - 1.9
+      - 1.5
+    numeric_columns:
+      - 3
+    row_height: 0.75
+    table_top: 2.07
+    cell_padding: 0.15
+    notes: Our model is the SmolLM2 1.7 billion parameter base model. We started with Qwen, but it had memorized
+      GSM8K, which we come back to in the evaluation part. We train on GSM8K and test on its 1,319 official
+      test questions, which measures learning. MMLU math checks whether the gain transfers. Non-math MMLU and
+      HellaSwag check forgetting, because our math training never teaches them. Every method gets the same data,
+      epochs and batch size.
+    sources:
+      - results/variants/smollm2_1p7b/report/main/summary.json (sample sizes and benchmark groups)
+      - configs/mmlu_subjects.yaml
+      - results/variants/smollm2_1p7b/bench/train_full.json
+      - configs/base.yaml
+      - results/contamination/instruct_minK.json
+    subtitle: Our first model, Qwen2.5-1.5B-Instruct, had memorized GSM8K (slide 10), so we switched to the
+      SmolLM2-1.7B base model with plain prompts.
+    caption: We trained on {{train_n}} GSM8K questions and held out {{val_n}} for validation. Every method used
+      3 epochs, effective batch 32, AdamW and {{seeds}} seeds.
+    table_size: 17
+
+  - story: Slide 5
+    layout: system-diagram
+    title: |-
+      One spot A100 ran every job in sequence,
+      with checkpoint and resume
+    subtitle: We froze the learning rates on validation before any tuned SmolLM2 model saw the test set.
+    caption: Spot A100 at $2.23 per hour. Four preemptions cost about two hours; runs resumed from the last
+      complete checkpoint.
+    notes: Our quota allowed one GPU, so every job ran in sequence on one spot A100. A LoRA pilot first had
+      to clear a validation gate. Then we tried four or five learning rates per method on validation and froze
+      the best before touching the test set. Nine main runs followed, three methods times three seeds, resuming
+      from checkpoints after preemptions. Finally we scored all three benchmarks and compared methods with a
+      paired bootstrap.
+    sources:
+      - costs.csv and README.md (Compute and costs)
+      - scripts/run_search.sh and scripts/run_main.sh (SAVE_STEPS and resume workflow)
+      - results/variants/smollm2_1p7b/pilot_gate.json
+      - results/variants/smollm2_1p7b/report/main/summary.json
+      - scripts/eval_all.sh
+      - configs/base.yaml
+    stages:
+      - - 1. Split GSM8K
+        - |-
+          {{train_n}} training questions
+          {{val_n}} validation questions
+          {{test_n}} official test questions
+      - - 2. Search learning rates
+        - LoRA pilot needs a gain of ≥{{pilot_threshold}} points over zero-shot. Compare rates on validation.
+      - - 3. Freeze rates
+        - Keep the validation winner for each method before testing any tuned model.
+      - - 4. Train {{main_runs}} models
+        - |-
+          {{methods}} methods × {{seeds}} seeds
+          One spot A100
+          Checkpoint and resume
+      - - 5. Evaluate
+        - |-
+          GSM8K: generate (vLLM; Hugging Face for QLoRA as trained)
+          MMLU: score answer letters
+          HellaSwag: score endings
+      - - 6. Apply decision rules
+        - Paired bootstrap over seeds and questions. Require a gap beyond both seed ranges and a 95% CI excluding
+          zero.
+
+  - story: Slide 14
+    layout: recovery
+    title: Both adapters recovered 95–97% of full fine-tuning's math gain
+    subtitle: Gain over engine-matched untuned scores was {{full_gain}} points for Full FT, {{lora_gain}} for
+      LoRA and {{qlora_gain}} for QLoRA.
+    figure: main_learning
+    table_label: Share of Full FT’s gain
+    headers:
+      - Adapter
+      - Recovery
+      - 95% CI
+    rows:
+      - - LoRA
+        - '{{lora_recovery}}'
+        - '{{lora_ci}}'
+      - - QLoRA
+        - '{{qlora_recovery}}'
+        - '{{qlora_ci}}'
+    widths:
+      - 1.04
+      - 1.09
+      - 1.68
+    row_height: 0.63
+    table_size: 16
+    caption: >-
+      Dots show individual seeds. Dashed and dotted lines show vLLM baselines. QLoRA's Hugging Face baseline
+      was 8.3%. Whether QLoRA stays within ±2 points of LoRA was unresolved.
+    notes: On the 1,319 test questions, the untuned model gets 8.8 percent. Each method's mean lands between
+      35.0 and 36.8 percent, 6 to 8 points above the untuned model with four worked examples. LoRA recovered
+      97 percent of full fine-tuning's gain and QLoRA 95 percent, and both intervals clear our 80 percent bar.
+      The gaps between methods are under two points and their intervals cross zero, so no method is detectably
+      better.
+    sources:
+      - results/variants/smollm2_1p7b/report/main/summary.json
+      - results/variants/smollm2_1p7b/report/main/summary.json (GSM8K pairwise comparisons and H1 verdicts)
+      - results/variants/smollm2_1p7b/base_bf16/eval/gsm8k_test_4shot/metrics.json
+      - results/variants/smollm2_1p7b/base_bf16/eval/gsm8k_test_hf/metrics.json
+    source_detail: Pairwise GSM8K differences in points, with 95% intervals. Full FT minus LoRA was +0.8 [−1.6,
+      +3.1]. Full FT minus QLoRA was +1.8 [−0.6, +4.3]. QLoRA minus LoRA was −1.0 [−3.1, +1.1]. The last interval
+      crosses the −2-point equivalence boundary.
+
+  - story: Slide 15
+    layout: figure
+    title: Full FT showed no consistent extra forgetting
+    subtitle: Non-math MMLU changed by {{full_nonmath}} points for Full FT, {{lora_nonmath}} for LoRA and {{qlora_nonmath}}
+      for QLoRA. HellaSwag rose {{hellaswag_range}} points for every method.
+    figure: learning_forgetting
+    caption: 'Each tuned point is one seed. Full FT − LoRA: {{mmlu_non_math_comparison}} on non-math MMLU and
+      {{hellaswag_comparison}} on HellaSwag. MMLU math changes for Full FT and LoRA crossed zero.'
+    notes: 'Here, moving right means more math and moving down means more forgetting. Full fine-tuning and LoRA
+      stay near zero on non-math MMLU, and HellaSwag went up slightly for every method. The small differences
+      between them point both ways: full fine-tuning was 0.9 points better on non-math MMLU, LoRA 0.5 points
+      better on HellaSwag. So our prediction that full fine-tuning forgets more did not hold. Only QLoRA dropped
+      clearly, by 4.5 points, which brings us to our ablation.'
+    sources:
+      - results/variants/smollm2_1p7b/report/main/summary.json
+      - results/variants/smollm2_1p7b/report/main/decomposition.csv
+      - results/variants/smollm2_1p7b/report/main/summary.json (pairwise comparisons and H2 verdicts)
+      - results/variants/smollm2_1p7b/report/main/pairwise.csv
+      - results/variants/smollm2_1p7b/report/main/main_table.csv
+    source_detail: Non-math MMLU changes in points were +0.3 [−0.5, +1.1] for Full FT and −0.6 [−1.7, +0.4]
+      for LoRA. For QLoRA, compression contributed −6.8 [−8.6, −5.1] and training contributed +2.3 [+0.8, +3.8].
+      Full FT minus LoRA was +0.9 [+0.1, +1.7] on non-math MMLU and −0.5 [−0.8, −0.2] on HellaSwag.
+
+  - story: Ablation
+    title: |-
+      QLoRA's MMLU loss came from 4-bit compression,
+      not fine-tuning
+    subtitle: 'Our most informative ablation: we also scored the untuned 4-bit (NF4) base model.'
+    caption: 'Non-math MMLU: compression {{compression}} {{compression_ci}}, fine-tuning {{finetuning}} {{finetuning_ci}}.
+      Whiskers are paired bootstrap 95% intervals; each panel has its own scale.'
+    notes: We scored the 4-bit base model before any training. Without that control, QLoRA's 4.5 point drop
+      looks like forgetting caused by fine-tuning. It is the opposite. Compression alone cost 6.8 points on
+      non-math MMLU, and adapter training won back 2.3. The same split shows up on the other benchmarks, although
+      the MMLU math training gain is within noise. So QLoRA's loss is about quantization, not about the adapters.
+    layout: figure
+    figure: qlora_decomposition
+    sources:
+      - results/variants/smollm2_1p7b/report/main/decomposition.csv
+      - results/variants/smollm2_1p7b/report/main/summary.json (two-level paired bootstrap and matched base)
+
+  - story: Evaluation
+    title: How we scored the models, and what the scores miss
+    subtitle: Both scoring rules ignore writing style, so a model cannot gain or lose points just by changing
+      how it formats an answer.
+    notes: 'For math, the model writes a solution and we only check the final number, with the same rule for every model. For MMLU and HellaSwag the model does not generate anything; we take the option it rates most likely. So a change in writing style cannot look like learning or forgetting. A difference only counts if it beats the spread across our three training runs. What we miss: whether the reasoning is right, long writing, code, chat, and safety.'
+    layout: table
+    headers:
+      - ''
+      - ''
+    header_height: 0.27
+    rows:
+      - - |-
+          Math learning
+          (GSM8K)
+        - The model writes out a solution. We compare only its final number with the answer key, using the
+          same rule for every model.
+      - - |-
+          Forgetting checks
+          (MMLU, HellaSwag)
+        - It does not generate an answer. We take the option it rates most likely, so there is no text to
+          parse and no AI judge.
+      - - Is a difference real?
+        - We trained each method 3 times. A gap counts only if it is bigger than the run-to-run spread and its
+          95% interval excludes zero.
+      - - What the scores miss
+        - Whether the reasoning steps are correct, long-form writing, code, chat, and safety.
+    widths:
+      - 3.3
+      - 8.63
+    table_size: 19
+    row_height: 1.0
+    sources:
+      - src/adaptai/answer.py
+      - src/adaptai/eval_gsm8k.py
+      - src/adaptai/eval_mmlu.py
+      - src/adaptai/eval_hellaswag.py
+      - src/adaptai/stats.py
+      - results/base_bf16/eval/gsm8k_test/metrics.json
+      - results/variants/smollm2_1p7b/report/main/summary.json
+
+  - story: Contamination
+    title: 'Qwen had already memorized GSM8K''s training questions'
+    subtitle: 'A model that has seen a question before scores better on it and can predict its wording. Our validation questions come from GSM8K''s training split.'
+    caption: 'The two splits are about equally hard: matching Qwen''s test questions to validation''s difficulty moves its score only to {{q_reweighted}}. So we switched to SmolLM2.'
+    notes: 'How did we know our first model, Qwen, had already seen GSM8K? Our validation questions come from GSM8K''s training split. Qwen scored 84 percent on them but only 73 percent on the test questions, which are about as hard. It also predicted the wording of training questions far better: a 76 percent chance on each next word, against 10 percent on test questions. Fine-tuning then cut its test score 13 to 18 points, mainly by copying GSM8K''s short answers. SmolLM2 scored the same on both splits and improved with training, so we switched.'
+    layout: table
+    headers:
+      - What we measured
+      - Qwen2.5-1.5B-Instruct
+      - SmolLM2-1.7B
+    rows:
+      - - 'Accuracy: training-split vs test questions'
+        - '{{q_val}} vs {{q_test}}'
+        - '{{s_val}} vs {{s_test}}'
+      - - 'Chance it predicts each next word: training vs test questions'
+        - '{{q_word_train}} vs {{q_word_test}}'
+        - '{{s_word_train}} vs {{s_word_test}}'
+      - - Effect of fine-tuning on the test score
+        - '{{q_tuning_range}} points (it copied the short answer key)'
+        - '{{qlora_gain}} to {{full_gain}} points'
+    widths:
+      - 5.0
+      - 3.6
+      - 3.33
+    row_height: 1.0
+    table_size: 19
+    sources:
+      - results/consultations/slides_restructure_dec8/qwen_step_counts.csv
+      - results/base_bf16/eval/gsm8k_{val,test}/metrics.json
+      - results/contamination/instruct_minK.json
+      - results/variants/gsm8k_filtered/prefreeze_test_check.json
+      - results/variants/smollm2_1p7b/report/main/summary.json
+      - results/variants/smollm2_1p7b/contamination/min_k.json
+      - results/consultations/slides_restructure_dec8/qwen_step_counts.csv
+      - results/consultations/model_switch_dec6_measurements/outputs/*/results.json
+    source_detail: 'Reweighting uses the registered GSM8K val/test splits, the reference solution lines before
+      #### (eight or more grouped together), and Qwen’s correct_flexible flag per question. Sum each test bucket’s
+      accuracy weighted by its validation share. The validation-minus-test interval uses an unpaired two-proportion
+      normal approximation. "Chance it predicts each next word" is exp(mean log-probability of each actual question
+      token), the geometric-mean probability over the question text, from token_logprob_mean in the probe files:
+      Qwen2.5-1.5B-Instruct 0.758 on the 500 validation questions (0.742 on 1,000 other training questions) vs 0.101
+      on the 1,319 test questions; SmolLM2-1.7B 0.156 vs 0.132. Qwen scored raw question text; SmolLM2 scored each
+      question after its plain prompt prefix. The same probe''s Min-K% AUC (Qwen 1.00, SmolLM2 0.615) is on backup
+      slide 9.'
+
+  - story: Cost
+    title: |-
+      Adapters cut memory 5–7× and storage 45×
+      but trained more slowly
+    subtitle: |-
+      Both models used {{project_hours}} spot A100 hours ({{project_spend}}) plus about $12–15 of storage,
+      against a $176.48 budget.
+    caption: >-
+      Run costs average complete runs (LoRA and QLoRA seed 1 resumed). Answer costs are A100 time for 1,319
+      test answers, including model load; QLoRA ran on a slower engine, so it is not like-for-like. The L4
+      serving benchmark is planned for the final report.
+    notes: >-
+      The whole project used about 26 spot A100 hours, 58 dollars, well under budget. LoRA cut peak training
+      memory 5.1 times and QLoRA 6.8 times, but steps ran 16 and 49 percent slower, putting a complete run at
+      51, 62, and 82 cents. Merged LoRA serves like full fine-tuning, about 2 cents per thousand answers on
+      the A100, with a 76 megabyte adapter instead of a 3.43 gigabyte copy. QLoRA ran unmerged on Hugging
+      Face, so its 52 cent row is not like-for-like.
+    layout: table
+    table_source: cost
+    widths:
+      - 4.75
+      - 2.15
+      - 2.15
+      - 2.88
+    numeric_columns:
+      - 1
+      - 2
+      - 3
+    table_size: 16.5
+    table_top: 2.0
+    header_height: 0.37
+    row_height: 0.51
+    caption_size: 14
+    sources:
+      - results/variants/smollm2_1p7b/search_summary.csv
+      - results/variants/smollm2_1p7b/report/main/summary.json
+      - results/variants/smollm2_1p7b/*/train_log.json
+      - results/variants/smollm2_1p7b/*/eval/gsm8k_test/metrics.json
+      - results/variants/smollm2_1p7b/bench/train_*.json
+      - costs.csv and README.md (Compute and costs)
+    source_detail: Per-method training cost uses the mean of complete 654-step runs at frozen rates (Full FT
+      seeds 1–3, LoRA/QLoRA seeds 2–3). Each complete seed-0 rate search is charged once. For serving, sum GSM8K
+      wall seconds across all three main seeds, divide by all answers generated, then multiply by 1,000 × $2.23/3,600.
+      Includes model loading and scoring. The planned S7.3 L4 benchmark remains unmeasured.
+
+  - story: Slide 17
+    layout: grid
+    title: 'Adapters learned nearly as much, so cost decides'
+    subtitle: 'Scope: one 1.7B model, one math dataset, three training runs per method.'
+    grid:
+      - - 'Our answer'
+        - 'Adapters kept 95–97% of the gain; tuning caused no detectable forgetting.'
+      - - 'The trade-off'
+        - 'LoRA cut memory 5× but ran slower; QLoRA cut it 7× but lost accuracy.'
+      - - 'What we learned'
+        - 'Check for benchmark exposure and compression loss before comparing.'
+      - - 'For the final report'
+        - - 'Measure serving speed and cost on an L4 GPU.'
+          - 'Vary adapter rank (4 vs 64) and placement (attention vs MLP layers).'
+          - 'Retrain at 4× the learning rate to see whether forgetting appears.'
+          - 'Scan for train–test overlap, and rerun one job from scratch.'
+      - - 'With 10× budget'
+        - 'A 7–8B model and a second task, with 5 runs per method.'
+    notes: 'Back to our question. Adapters learned nearly as much as full fine-tuning, 95 to 97 percent of the math gain, and fine-tuning caused no detectable forgetting. So the choice comes down to cost: LoRA needs about a fifth of the memory, and QLoRA saves more but pays for it in compression. Our first model taught us to check for benchmark exposure first. For the final report, we will measure serving cost on an L4, vary adapter rank and placement, retrain at four times the learning rate to see if forgetting appears, and check overlap and reproducibility. With ten times the budget, we would repeat this on a larger model and a second task. Thank you.'
+    sources:
+      - results/variants/smollm2_1p7b/report/main/summary.json (recovery 97% and 95%; forgetting verdicts)
+      - results/variants/smollm2_1p7b/report/main/decomposition.csv (compression vs fine-tuning)
+      - results/variants/smollm2_1p7b/bench/train_{full,lora,qlora}.json (memory 5.1× and 6.8×)
+      - results/contamination/instruct_minK.json (first model's exposure)
+      - output/pdf/AdaptAI_Final_Report.pdf
+
+  - story: Appendix 1
+    backup: true
+    layout: table
+    title: SmolLM2 results across all seven outcomes
+    subtitle: Accuracy (%), then change from bf16 in points [95% interval].
+    table_source: official
+    widths:
+      - 1.96
+      - 1.32
+      - 2
+      - 2.15
+      - 2.15
+      - 2.35
+    numeric_columns:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+    row_height: 0.56
+    table_top: 1.89
+    table_size: 13
+    caption: Tuned values are means ± sample SD across three seeds. NF4 and QLoRA GSM8K changes use the bf16
+      HF reference.
+    notes: These are the seven registered outcomes. The first line in each cell gives the level, and the second
+      line gives the change. For NF4 and QLoRA, compare flexible GSM8K with the Hugging Face baseline shown in
+      parentheses. Transfer to MMLU math remained uncertain. The parse-failure and strict-score rows help distinguish
+      formatting improvements from changes in flexible math accuracy.
+    sources:
+      - results/variants/smollm2_1p7b/report/main/main_table.csv
+      - results/variants/smollm2_1p7b/base_bf16/eval/gsm8k_test_hf/metrics.json
+
+  - story: Slide 6
+    backup: true
+    layout: code
+    title: The GSM8K checker accepts three answer formats
+    subtitle: We check the final-answer marker, a boxed answer, then the last number.
+    excerpt: gsm8k_scoring
+    caption: 'Untuned Qwen used #### on {{q_hash}} of test items. Strict accuracy was {{q_strict}}. Flexible
+      accuracy was {{q_test}}.'
+    notes: Qwen often gives the right number in ordinary prose or in a box. Scoring only the four-hash marker
+      would give it less than two percent. We apply the same three-step rule before and after tuning, and also
+      track strict accuracy, parse failures and truncations so that a change in formatting stays visible.
+    sources:
+      - results/base_bf16/eval/gsm8k_test/metrics.json
+
+  - story: Slide 7
+    backup: true
+    layout: code
+    title: We score fixed choices to measure forgetting
+    subtitle: MMLU scores the next letter (A, B, C or D). HellaSwag scores four candidate endings.
+    excerpts:
+      - key: mmlu
+        label: MMLU
+      - key: hellaswag
+        label: HellaSwag
+    caption: There is no generated answer to parse, so a change in writing style cannot look like forgetting.
+      Averaging log probability per token avoids penalizing longer endings.
+    notes: For MMLU we ask which answer letter has the highest next-token score. For HellaSwag we score each
+      whole ending. Adding raw log probabilities would penalize longer endings simply because they contain more
+      tokens, so we average them. In both cases there is no generated answer to parse. That matters after seeing
+      how much Qwen changed its writing style.
+    sources:
+      - src/adaptai/eval_mmlu.py, line 124 (candidate letter IDs)
+      - src/adaptai/scoring.py, lines 165–201 (letter and continuation scoring)
+
+  - story: Slide 4
+    backup: true
+    layout: table
+    title: We fixed the comparison rules before training
+    subtitle: The protocol, validation grid and selected rates are saved with the experiment evidence.
+    headers:
+      - Study decision
+      - Protocol for SmolLM2
+    rows:
+      - - Training budget
+        - Same data, three epochs, effective batch of 32, AdamW. Four rates per method, plus one if the best
+          was at an edge.
+      - - Learning-rate choice
+        - Choose on 500 validation questions. Freeze the rates before scoring any tuned SmolLM2 on the official
+          test.
+      - - Uncertainty
+        - Run each method with three seeds. Use 10,000 paired bootstrap draws over seeds and questions.
+    widths:
+      - 3.05
+      - 8.88
+    row_height: 1.09
+    notes: We registered the decision rules before seeing SmolLM2 training outcomes. The screen had already scored
+      untuned models. The rules lock the training budget, the validation criterion and the test comparison. The
+      bootstrap resamples the same questions for the methods being compared. For a method difference to count,
+      we also require it to exceed run-to-run variation and its 95% interval to exclude zero.
+    sources:
+      - configs/base.yaml
+      - configs/variants/smollm2_1p7b.yaml
+      - configs/variants/smollm2_1p7b.selected_lrs.yaml
+      - results/variants/smollm2_1p7b/search_summary.csv
+
+  - story: Slide 12
+    backup: true
+    layout: figure
+    title: The LoRA pilot cleared the validation gate
+    subtitle: Zero-shot gives only the question. Four-shot adds four worked examples.
+    figure: smol_pilot
+    caption: The gate required +3 points over zero-shot. The pilot gained {{pilot_zero}} points over zero-shot
+      and {{pilot_four}} over four-shot (95% CI +6.8 to +16.2).
+    notes: Zero-shot means the question appears on its own. With four worked examples in the prompt, the untuned
+      model got 163 of 500 right. The LoRA pilot got 220 right, compared with 44 in zero-shot. That cleared the
+      gate by a wide margin. Beating the four-shot score suggests the model learned something beyond how to lay
+      out an answer.
+    sources:
+      - results/variants/smollm2_1p7b/pilot_gate.json (counts, paired intervals and gate)
+
+  - story: Slide 13
+    backup: true
+    layout: figure
+    title: Validation selected the learning rate for each method
+    subtitle: Seed 0, 500 validation questions. Circles mark the rates frozen for the main study.
+    figure: lr_search
+    caption: Highest flexible-answer accuracy wins. Lower validation loss breaks a tie.
+    notes: We picked the highest validation accuracy and broke any tie using validation loss. The gaps between
+      the top two rates were only 0.6 to 1.0 points, so we treat these as choices for this study rather than
+      universally best rates. Two untuned test baselines were already available. We scored no tuned SmolLM2 model
+      on the official test before freezing the rates.
+    sources:
+      - results/variants/smollm2_1p7b/search_summary.csv
+      - configs/variants/smollm2_1p7b.selected_lrs.yaml
+      - src/adaptai/select_lr.py, lines 44–53 (selection)
+
+  - story: Slide 8
+    backup: true
+    layout: two-column
+    title: Why we started with Qwen
+    subtitle: The proposal chose Qwen2.5-1.5B-Instruct, a strong, small, open chat model. Full FT fit on one
+      40 GB A100 ({{q_memory}} GiB peak).
+    left:
+      title: Official GSM8K test
+      text: |-
+        {{q_test}} correct ({{q_correct}} of {{q_n}}).
+        The published result was 73.2%.
+    right:
+      title: Validation
+      text: '{{q_val}} on 500 questions from GSM8K’s train split, {{q_val_gap}} points above test.'
+    caption: The gap suggested Qwen had already seen some training questions.
+    notes: We started with Qwen because it could already solve math problems and we could afford full fine-tuning
+      on our single A100. On the official test, we reproduced the published score within a third of a point.
+      Our validation questions came from the training split. Their much higher score made us wonder how familiar
+      those questions were to Qwen.
+    sources:
+      - results/base_bf16/eval/gsm8k_test/metrics.json
+      - results/base_bf16/eval/gsm8k_val/metrics.json
+      - results/variants/gsm8k_filtered/memory_micro8.json
+      - https://arxiv.org/abs/2412.15115 (Table 10)
+
+  - story: Slide 9
+    backup: true
+    layout: figure
+    title: Fine-tuning lowered Qwen’s official test accuracy
+    subtitle: Best finished search run per method before rates were frozen. Seed 0 fixes the random training
+      choices. MetaMathQA used one exploratory run.
+    figure: qwen_test
+    caption: HF (Hugging Face) and vLLM are inference engines. We compared each run with the untuned model on
+      the same engine.
+    notes: All four runs got worse on the official test. We used the better of the two finished QLoRA runs. Adding
+      MetaMathQA helped relative to ordinary LoRA, but its 79.0% validation score was still 5.4 points below
+      untuned Qwen. Its test score was 6.3 points below baseline. We also tried Qwen Base. Its tuned validation
+      score of 72.0% fell short of its four-shot baseline of 77.2%.
+    sources:
+      - results/variants/gsm8k_filtered/prefreeze_test_check.json (all baselines, means and intervals)
+      - output/pdf/AdaptAI_Final_Report.pdf
+
+  - story: Slide 10
+    backup: true
+    layout: diagnosis
+    title: Qwen had memorized GSM8K training questions
+    subtitle: The probe’s AUC (area under the ROC curve) was {{q_probe}}. Qwen almost perfectly distinguished
+      training from test questions. Chance is 0.50.
+    excerpt: min_k
+    code_legend: Min-K% Prob averages log probabilities for the least likely 20% of a question’s tokens (Shi
+      et al., 2023).
+    headers:
+      - Answers lost after tuning
+      - Median output length, before → after
+    rows:
+      - - Full FT · {{full_lost}} questions
+        - '{{full_before}} → {{full_after}} tokens'
+      - - LoRA · {{lora_lost}} questions
+        - '{{lora_before}} → {{lora_after}} tokens'
+    widths:
+      - 5.35
+      - 6.58
+    row_height: 0.56
+    table_top: 4
+    caption: Reference solutions were short (median 86 tokens). On every lost question the model returned a
+      cleanly formatted, wrong number.
+    notes: We scored the least predictable tokens in each question. An AUC of one would mean we could always
+      tell a training question from a test question using that score alone. We got almost exactly one. We also
+      read the answers that flipped from right to wrong. The tuned model copied the short reference style and
+      made more arithmetic mistakes. Every lost answer finished with a number that the checker could read.
+    sources:
+      - results/contamination/instruct_minK.json
+      - results/variants/gsm8k_filtered/prefreeze_test_check.json (matched prediction paths and lost counts)
+      - "Test reference length: src/adaptai/data.py, lines 107–113 (clean_solution), and the Qwen tokenizer registered in configs/base.yaml, applied to all 1,319 official GSM8K test answers (median 86 tokens, mean 92.1)."
+      - results/variants/gsm8k_filtered/prefreeze_test_check.json
+      - Shi et al. (2023), Detecting Pretraining Data from Large Language Models, arXiv:2310.16789
+
+  - story: Slide 11
+    backup: true
+    layout: figure
+    title: We chose SmolLM2 despite mild benchmark exposure
+    subtitle: Untuned models, first 100 GSM8K test questions and 560 MMLU questions. Chance on MMLU is 25%.
+    figure: model_choice
+    caption: SmolLM2 had the highest non-Qwen probe AUC (0.609, 95% CI 0.57–0.64) and was the only candidate
+      clearly above chance on both MMLU halves. Its full probe was {{s_probe}}.
+    notes: We needed a model with enough knowledge to watch it forget. Four candidates looked closer to chance
+      on the exposure probe, but struggled on at least one MMLU half. SmolLM2 showed mild exposure, far below
+      Qwen. The project’s pretraining-data review reported that its mix included AugGSM8K and MetaMathQA. We
+      leave Qwen’s GSM8K cells blank because plain prompts disadvantaged the chat model. We used its chat-prompt
+      result for the earlier comparison.
+    sources:
+      - results/consultations/model_switch_dec6_measurements/outputs/*/results.json
+      - results/consultations/model_switch_dec6_measurements/outputs/qwen_instruct_reference_subsets.json
+      - results/variants/smollm2_1p7b/contamination/min_k.json
+      - https://arxiv.org/abs/2502.02737
+
+  - story: Appendix 2
+    backup: true
+    layout: figure
+    title: Compression losses varied across MMLU subjects
+    subtitle: Changes in accuracy, in points, against the matching baseline.
+    figure: mmlu_subjects_decomposition
+    caption: NF4 fell most on high-school statistics (−17.1 points) and high-school psychology (−12.1 points).
+      QLoRA component whiskers show 95% paired bootstrap intervals.
+    notes: The left panel shows where the losses happened. High-school statistics and high-school psychology
+      showed the largest drops in the four-bit base. The right panel separates the effect of compression from
+      the change during adapter training. On non-math MMLU, compression accounts for the loss and fine-tuning
+      recovers some of it.
+    sources:
+      - results/variants/smollm2_1p7b/report/main/mmlu_subjects.csv
+      - results/variants/smollm2_1p7b/report/main/decomposition.csv
+
+  - story: Appendix 3
+    backup: true
+    layout: table
+    title: We evaluated QLoRA with its adapter attached
+    subtitle: A merged export sometimes changed the model’s answers.
+    headers:
+      - Export comparison
+      - What changed
+    rows:
+      - - Qwen · smoke check, Dec 3
+        - Two unmerged implementations agreed on 98.31% of top tokens.
+      - - Qwen · full run
+        - Of 100 validation questions, the merged export solved 66 and the as-trained model solved 69.
+      - - SmolLM2 · search and main
+        - Six of seven export checks failed. Seed 2 passed with 43 correct merged and 44 as trained.
+    widths:
+      - 3.45
+      - 8.48
+    row_height: 0.94
+    caption: For QLoRA generation we used Hugging Face with the adapter attached to the same frozen NF4 base
+      used in training.
+    notes: We checked whether exporting changed predictions. The early Qwen smoke check compared two unmerged
+      implementations. The later check compared a merged export with the actual model used for training. They
+      gave different validation counts. The same issue appeared in six SmolLM2 checks, so we scored the adapter
+      attached to its original four-bit base.
+    sources:
+      - results/smoke_qlora_lr2e-4_s0/export_check.json
+      - results/variants/gsm8k_filtered/qlora_lr5e-5_s0/export_check.json
+      - results/variants/smollm2_1p7b/qlora_*/export_check.json
+
+  - story: Slide 16
+    backup: true
+    layout: figure
+    title: Lower peak memory came with slower optimizer steps
+    subtitle: Peak memory was {{lora_memory}}× lower with LoRA and {{qlora_memory}}× lower with QLoRA. Each step
+      took {{lora_slower}} and {{qlora_slower}} longer, respectively.
+    figure: training_cost
+    caption: Trainable weights fell from {{full_weights}} to {{weights}}. Saved files fell from {{full_file}}
+      GB to {{adapter_mb}} MB ({{size_ratio}}× smaller).
+    notes: We timed all three methods on the same A100, with the same batch and padded sequence length. Updating
+      all the weights used far more memory but had the fastest steps. For adapters, the practical advantage here
+      was fitting training into a smaller memory budget and saving a much smaller file. The four-bit base gave
+      the lowest memory use and the slowest steps.
+    sources:
+      - results/variants/smollm2_1p7b/bench/train_full.json
+      - results/variants/smollm2_1p7b/bench/train_lora.json
+      - results/variants/smollm2_1p7b/bench/train_qlora.json
+
+  - story: Appendix 4
+    backup: true
+    layout: table
+    title: Spot GPU time totaled $57.71 across both models
+    subtitle: Reconstructed VM start and stop times at $2.23 per hour.
+    table_source: spend
+    headers:
+      - Model and dates
+      - VM hours
+      - GPU cost
+    widths:
+      - 6.65
+      - 2.45
+      - 2.8
+    numeric_columns:
+      - 1
+      - 2
+    caption: Storage adds an estimated $12–15 through December 18. The proposal budgeted $176.48 at on-demand
+      prices.
+    notes: We reconstructed the Qwen hours from the VM history. For SmolLM2, we used the logged training and
+      evaluation sessions and added the idle time before shutdown. Together they account for just under 26 hours
+      of spot GPU use. The total in the table covers the GPU. Storage adds an estimated twelve to fifteen dollars
+      through December 18.
+    sources:
+      - costs.csv and README.md (Compute and costs)
+      - costs.csv (SmolLM2 stage rows)

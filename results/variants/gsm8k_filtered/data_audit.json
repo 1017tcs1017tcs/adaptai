@@ -1,0 +1,17 @@
+{
+  "training_rows": 6962,
+  "excluded_rows": 11,
+  "training_sha256": "7e42afdf00226a9c6759021e91e679e5761e63fc24f1bd265da90a4edbf0be02",
+  "heldout": {
+    "val": {
+      "questions": 500,
+      "exact_training_questions": 0,
+      "overlapping_training_rows": 0
+    },
+    "test": {
+      "questions": 1319,
+      "exact_training_questions": 0,
+      "overlapping_training_rows": 0
+    }
+  }
+}

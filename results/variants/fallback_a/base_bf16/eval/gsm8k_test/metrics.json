@@ -1,0 +1,31 @@
+{
+  "task": "gsm8k_test",
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "baseline": true,
+  "engine": "vllm",
+  "decoding": "greedy",
+  "max_new_tokens": 512,
+  "n": 1319,
+  "accuracy_flexible": 0.08112206216830932,
+  "accuracy_strict": 0.0037907505686125853,
+  "hash_format_rate": 0.006065200909780136,
+  "parse_failure_rate": 0.177407126611069,
+  "truncated_rate": 0.8968915845337376,
+  "mean_output_tokens": 475.18347232752086,
+  "wall_time_s": 59.8,
+  "meta": {
+    "timestamp": "2026-12-03T20:55:10+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.14.0+cu130",
+    "transformers": "5.22.2",
+    "host": "adaptai-a100",
+    "variant": "fallback_a",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "device": "cuda",
+    "limit": null,
+    "evidence_path": "results/variants/fallback_a/base_bf16/eval/gsm8k_test/metrics.json"
+  }
+}

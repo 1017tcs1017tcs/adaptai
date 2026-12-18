@@ -1,0 +1,12 @@
+model:
+  id: HuggingFaceTB/SmolLM2-1.7B
+  revision: effd688a12921b4cc83e3312b6feb579f70f9c71
+  context_length: 8192
+prompt_format: plain
+end_of_turn: "<|endoftext|>"
+gsm8k_filter:
+  manifest: data/splits/fallback_b.json
+  size: 6962
+  training_sha256: 7e42afdf00226a9c6759021e91e679e5761e63fc24f1bd265da90a4edbf0be02
+mmlu:
+  shot_manifest: data/splits/mmlu_smollm2_1p7b.json

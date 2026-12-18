@@ -1,0 +1,19 @@
+{
+  "run_id": "lora_lr5e-4_s0",
+  "method": "lora",
+  "out_dir": "/home/seantan/adaptai/models/lora_lr5e-4_s0/model",
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "base": "bf16",
+  "meta": {
+    "timestamp": "2026-12-03T20:45:41+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.20.2",
+    "host": "adaptai-a100",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "evidence_path": "results/lora_lr5e-4_s0/export.json"
+  }
+}

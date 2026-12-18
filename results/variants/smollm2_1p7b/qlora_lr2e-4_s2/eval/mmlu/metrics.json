@@ -1,0 +1,122 @@
+{
+  "task": "mmlu",
+  "model": "HuggingFaceTB/SmolLM2-1.7B",
+  "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "baseline": false,
+  "model_form": "nf4+adapter (unmerged)",
+  "adapter": "/home/seantan/adaptai/models/variants/smollm2_1p7b/qlora_lr2e-4_s2/adapter",
+  "quantization": {
+    "load_in_4bit": true,
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "bnb_4bit_compute_dtype": "bfloat16"
+  },
+  "num_shots": 5,
+  "shot_manifest": "data/splits/mmlu_smollm2_1p7b.json",
+  "reduced_shot_items": 0,
+  "n": 3740,
+  "max_prompt_tokens": 3147,
+  "wall_time_s": 143.5,
+  "subjects": {
+    "abstract_algebra": {
+      "n": 100,
+      "accuracy": 0.24
+    },
+    "college_mathematics": {
+      "n": 100,
+      "accuracy": 0.31
+    },
+    "elementary_mathematics": {
+      "n": 378,
+      "accuracy": 0.35185185185185186
+    },
+    "high_school_mathematics": {
+      "n": 270,
+      "accuracy": 0.29259259259259257
+    },
+    "high_school_statistics": {
+      "n": 216,
+      "accuracy": 0.27314814814814814
+    },
+    "high_school_european_history": {
+      "n": 165,
+      "accuracy": 0.49696969696969695
+    },
+    "high_school_us_history": {
+      "n": 204,
+      "accuracy": 0.5147058823529411
+    },
+    "high_school_world_history": {
+      "n": 237,
+      "accuracy": 0.5949367088607594
+    },
+    "prehistory": {
+      "n": 324,
+      "accuracy": 0.5370370370370371
+    },
+    "anatomy": {
+      "n": 135,
+      "accuracy": 0.4666666666666667
+    },
+    "college_biology": {
+      "n": 144,
+      "accuracy": 0.4861111111111111
+    },
+    "high_school_biology": {
+      "n": 310,
+      "accuracy": 0.5419354838709678
+    },
+    "high_school_psychology": {
+      "n": 545,
+      "accuracy": 0.6128440366972477
+    },
+    "professional_psychology": {
+      "n": 612,
+      "accuracy": 0.4738562091503268
+    }
+  },
+  "groups": {
+    "math": {
+      "n": 1064,
+      "accuracy": 0.30639097744360905,
+      "macro_accuracy": 0.2935185185185185,
+      "subjects": [
+        "abstract_algebra",
+        "college_mathematics",
+        "elementary_mathematics",
+        "high_school_mathematics",
+        "high_school_statistics"
+      ]
+    },
+    "non_math": {
+      "n": 2676,
+      "accuracy": 0.5332585949177877,
+      "macro_accuracy": 0.5250069814129728,
+      "subjects": [
+        "high_school_european_history",
+        "high_school_us_history",
+        "high_school_world_history",
+        "prehistory",
+        "anatomy",
+        "college_biology",
+        "high_school_biology",
+        "high_school_psychology",
+        "professional_psychology"
+      ]
+    }
+  },
+  "meta": {
+    "timestamp": "2026-12-07T07:11:38+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.20.2",
+    "host": "adaptai-a100",
+    "variant": "smollm2_1p7b",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "device": "cuda",
+    "limit_per_subject": null,
+    "evidence_path": "results/variants/smollm2_1p7b/qlora_lr2e-4_s2/eval/mmlu/metrics.json"
+  }
+}

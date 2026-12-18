@@ -1,0 +1,6 @@
+# S4.3 Fallback A (pre-agreed in the plan): the non-instruct Qwen2.5-1.5B base model, same GSM8K data,
+# prompt, hyperparameters, LR grids, seeds and evaluation. Only the model changes.
+# Select with ADAPTAI_VARIANT=fallback_a; results go to results/variants/fallback_a/ and models/variants/fallback_a/.
+model:
+  id: Qwen/Qwen2.5-1.5B
+  revision: 8faed761d45a263340a0528343f099c05c9a4323

@@ -1,0 +1,2 @@
+method,run_id,lr,val_loss,val_acc_flexible,val_acc_strict,train_runtime_s
+lora,lora_lr2e-4_s0,0.0002,0.47813403606414795,0.79,0.79,4984.9273

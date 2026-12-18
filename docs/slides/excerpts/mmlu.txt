@@ -1,0 +1,6 @@
+    logprobs = next_token_logprobs(
+        lm, sequences, candidates, tokenizer.pad_token_id, args.max_tokens, args.max_batch
+    )
+    # ...
+    for item, lp, seq in zip(items, logprobs, sequences):
+        pred = max(range(4), key=lambda k: lp[k])

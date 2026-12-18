@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AdaptAI, explained</title>
+<style>
+  @page {
+    size: Letter;
+    margin: 0.85in 0.9in 0.85in 0.9in;
+    @bottom-right { content: counter(page); font: 9pt "Helvetica Neue", Arial, sans-serif; color: #888; }
+    @bottom-left { content: "AdaptAI, explained"; font: 9pt "Helvetica Neue", Arial, sans-serif; color: #aaa; }
+  }
+  @page :first { @bottom-right { content: none; } @bottom-left { content: none; } }
+  :root { --ink: #1a1a1a; --gray: #5f5f5f; --light: #f4f4f2; --rule: #d9d9d6; --accent: #1f4e79;
+          --full: #1f4e79; --lora: #a26327; --qlora: #27786e; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Charter", "Georgia", serif; font-size: 10.6pt; line-height: 1.5; color: var(--ink); margin: 0; }
+  h1, h2, h3, h4, .sans, table, figcaption, .box-title, .kicker, .toc { font-family: "Helvetica Neue", Arial, sans-serif; }
+  h1 { font-size: 26pt; line-height: 1.15; margin: 0 0 10pt; letter-spacing: -0.3pt; }
+  h2 { font-size: 16pt; margin: 26pt 0 8pt; padding-top: 6pt; border-top: 1.2pt solid var(--ink); break-after: avoid; }
+  h2.newpage { break-before: page; margin-top: 0; }
+  h3 { font-size: 12pt; margin: 16pt 0 5pt; break-after: avoid; }
+  h4 { font-size: 10.6pt; margin: 10pt 0 3pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 3pt; }
+  .kicker { font-size: 9.5pt; letter-spacing: 1pt; text-transform: uppercase; color: var(--gray); margin-bottom: 4pt; }
+  .lede { font-size: 13pt; color: #333; margin-bottom: 14pt; }
+  .box { background: var(--light); border-left: 3pt solid var(--accent); padding: 8pt 11pt; margin: 9pt 0 11pt; break-inside: avoid; }
+  .box.why { border-left-color: #8a6d1f; }
+  .box.check { border-left-color: var(--qlora); }
+  .box-title { font-weight: 700; font-size: 9.6pt; text-transform: uppercase; letter-spacing: 0.6pt; color: #333; margin-bottom: 3pt; }
+  .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.2pt; margin: 6pt 0 11pt; break-inside: avoid; }
+  th { text-align: left; font-weight: 600; color: var(--gray); border-bottom: 1pt solid var(--ink); padding: 4pt 6pt; }
+  td { border-bottom: 0.5pt solid var(--rule); padding: 4pt 6pt; vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hl td { background: #f7f3ea; }
+  figure { margin: 8pt 0 12pt; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; }
+  figcaption { font-size: 8.8pt; color: var(--gray); text-align: left; margin-top: 4pt; line-height: 1.4; }
+  code { font-family: Menlo, monospace; font-size: 8.8pt; background: #efefec; padding: 0 2pt; border-radius: 2pt; }
+  pre { font-family: Menlo, monospace; font-size: 8.4pt; background: #f3f3f0; padding: 7pt 9pt; line-height: 1.4; white-space: pre-wrap; break-inside: avoid; margin: 6pt 0 10pt; }
+  .toc { font-size: 10pt; columns: 2; column-gap: 24pt; margin: 6pt 0 0; padding-left: 16pt; }
+  .toc li { margin-bottom: 2pt; }
+  .answer td:first-child { font-weight: 600; width: 22%; }
+  .full { color: var(--full); font-weight: 600; } .lora { color: var(--lora); font-weight: 600; } .qlora { color: var(--qlora); font-weight: 600; }
+  .small { font-size: 9pt; color: var(--gray); }
+  .cover { height: 8.6in; display: flex; flex-direction: column; justify-content: center; }
+  .cover .meta { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--gray); font-size: 10.5pt; margin-top: 18pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }
+  svg text { font-family: "Helvetica Neue", Arial, sans-serif; }
+  dl { margin: 0; } dt { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 9.8pt; margin-top: 6pt; } dd { margin: 0 0 2pt 0; }
+  .glossary { columns: 2; column-gap: 22pt; font-size: 9.6pt; }
+  .glossary dt { break-after: avoid; } .glossary dd { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="cover">
+  <div class="kicker">COMS 4995 · AdaptAI · Project guide</div>
+  <h1>AdaptAI, explained<br>from top to bottom</h1>
+  <p class="lede">How the project works, why each choice was made, and what every metric and number means, in plain words.</p>
+  <div class="box">
+    <div class="box-title">How to read this guide</div>
+    <p>Each section explains <em>what</em> we did, <em>why</em> we did it that way, and the <em>intuition</em> behind any technical idea. Boxes marked <b>Intuition</b> give the mental picture. Boxes marked <b>Why this choice</b> give the reasoning behind a design decision. Boxes marked <b>Check</b> describe a test we ran on our own evaluation. A glossary at the end defines every term.</p>
+  </div>
+  <ol class="toc">
+    <li>The question, in one page</li>
+    <li>Background: models, training, and the three methods</li>
+    <li>The data and the benchmarks</li>
+    <li>The models: why Qwen first, and why we switched</li>
+    <li>How training works in this project</li>
+    <li>How evaluation works</li>
+    <li>Statistics: deciding whether a difference is real</li>
+    <li>Results: learning, forgetting, cost</li>
+    <li>Checks we ran on the evaluation itself</li>
+    <li>Limits and next steps</li>
+    <li>Glossary</li>
+  </ol>
+  <p class="meta">Sean Tan · December 2026 · Numbers come from the committed result files in the AdaptAI repository (official report <code>results/variants/smollm2_1p7b/report/main/</code>).</p>
+</section>
+
+<!-- ============================== 1 ============================== -->
+<h2 class="newpage">1. The question, in one page</h2>
+
+<p>Large language models are trained once, at great expense, on a huge amount of text. To make one good at a specific job, here solving grade-school math word problems, we <b>fine-tune</b> it: we keep training it on examples of that job. There are three popular ways to do this, and they trade off accuracy against cost:</p>
+
+<table>
+  <tr><th>Method</th><th>What it changes</th><th>Why someone would pick it</th></tr>
+  <tr><td class="full">Full fine-tuning (Full FT)</td><td>Every one of the model's 1.71 billion numbers</td><td>The most freedom to learn; the traditional approach</td></tr>
+  <tr><td class="lora">LoRA</td><td>Freezes the model and trains a small add-on of 18.1 million numbers (about 1%)</td><td>Far less memory, and a tiny file per task</td></tr>
+  <tr><td class="qlora">QLoRA</td><td>Same add-on as LoRA, but stores the frozen model in 4 bits instead of 16</td><td>Even less memory, so it fits on smaller GPUs</td></tr>
+</table>
+
+<p><b>Why it matters.</b> Fully fine-tuning our 1.7-billion-parameter model needed 31.4 GiB of GPU memory and produced a 3.43 GB copy of the model for every task. LoRA needed 6.1 GiB and a 76 MB file. If the cheap methods learn almost as well, and do not damage what the model already knew, they are the better default for anyone without a large GPU budget.</p>
+
+<p>We registered two hypotheses before training any of the final models:</p>
+<ul>
+  <li><b>H1, learning.</b> Adapters (LoRA and QLoRA) recover at least 80% of the math improvement that full fine-tuning gets, and QLoRA stays within 2 percentage points of LoRA.</li>
+  <li><b>H2, forgetting.</b> Because adapters leave about 99% of the model untouched, they forget less of the model's other knowledge than full fine-tuning does.</li>
+</ul>
+
+<table class="answer">
+  <tr><th>Question</th><th>What we found</th></tr>
+  <tr><td>Did adapters learn as much? (H1)</td><td><b>Nearly.</b> LoRA recovered 97% of full fine-tuning's math gain and QLoRA 95% (95% intervals [89%, 106%] and [87%, 105%]). No method was detectably better than another. Whether QLoRA stays within ±2 points of LoRA remains unresolved.</td></tr>
+  <tr><td>Did adapters forget less? (H2)</td><td><b>Not supported.</b> Fine-tuning caused no detectable forgetting with any method, so there was nothing for adapters to protect. Full FT and LoRA differed by under one point, in opposite directions on two tests.</td></tr>
+  <tr><td>What does each cost?</td><td>LoRA used 5.1× less peak memory than Full FT and QLoRA 6.8× less, but each training step was 16% and 49% slower. Adapter files were 45× smaller. All GPU work for the project cost $57.71.</td></tr>
+  <tr><td>The surprise</td><td>Our first model, Qwen2.5-1.5B-Instruct, had already memorized the training half of the math benchmark, which made it unusable for this study. We detected this and switched to SmolLM2-1.7B.</td></tr>
+</table>
+
+<!-- ============================== 2 ============================== -->
+<h2 class="newpage">2. Background: models, training, and the three methods</h2>
+
+<h3>2.1 What a language model is</h3>
+<p>A language model reads text as a sequence of <b>tokens</b> (word pieces: "fine-tuning" might be split into "fine", "-", "tun", "ing") and, at every position, predicts a probability for every possible next token. Generating text means repeatedly picking a next token and appending it. Everything the model "knows" is stored in its <b>parameters</b> (also called <b>weights</b>): 1.71 billion numbers for SmolLM2-1.7B, arranged mostly as large grids (matrices) that the text is multiplied through, layer after layer. SmolLM2 has 24 such layers.</p>
+
+<h3>2.2 What training and fine-tuning do</h3>
+<p>Training shows the model an example, measures how wrong its predictions were, and nudges every relevant weight slightly in the direction that would have made it less wrong.</p>
+<ul>
+  <li><b>Loss</b>: a single number measuring how wrong the predictions were. For us, it is how unlikely the model found the correct solution text, token by token.</li>
+  <li><b>Gradient</b>: for each weight, which direction and how strongly changing it would reduce the loss.</li>
+  <li><b>Learning rate</b>: how big a step to take along the gradient. Too small and nothing is learned; too large and training becomes unstable or wrecks existing knowledge.</li>
+  <li><b>Optimizer</b> (we use <b>AdamW</b>): the rule that turns gradients into weight updates. AdamW keeps two running averages per weight (the recent direction and the recent size of its gradients), which makes the steps smoother and better scaled.</li>
+  <li><b>Batch</b> and <b>epoch</b>: we update after looking at a batch of 32 examples; one epoch is one pass over all training examples.</li>
+</ul>
+<div class="box"><div class="box-title">Intuition</div>
+<p>Think of the weights as 1.7 billion tiny knobs. Pre-training set the knobs so the model writes fluent, knowledgeable text. Fine-tuning turns some of the knobs a little so the model gets better at one job. The risk is that turning knobs for math also disturbs knobs that stored history or common sense. That disturbance is <b>forgetting</b>, the subject of H2.</p></div>
+
+<h3>2.3 Full fine-tuning</h3>
+<p>Every weight is allowed to change. It gives the model the most freedom, but it is memory-hungry, because the GPU must hold much more than the weights themselves. In our setup each weight costs about 16 bytes during training:</p>
+<table>
+  <tr><th>What the GPU holds, per weight</th><th class="num">Bytes</th><th>For 1.71B weights</th></tr>
+  <tr><td>The weight itself, in 32-bit precision</td><td class="num">4</td><td>6.8 GB</td></tr>
+  <tr><td>Its gradient</td><td class="num">4</td><td>6.8 GB</td></tr>
+  <tr><td>AdamW's two running averages</td><td class="num">8</td><td>13.7 GB</td></tr>
+  <tr class="hl"><td>Total before activations</td><td class="num">16</td><td>27.4 GB ≈ 25.5 GiB</td></tr>
+</table>
+<p>The intermediate values kept for the backward pass (<b>activations</b>) bring the measured peak to <b>31.4 GiB</b>, which is close to the 40 GB limit of our A100 GPU. The saved result is a complete new copy of the model: 3.43 GB per task.</p>
+
+<h3>2.4 LoRA (Low-Rank Adaptation)</h3>
+<p>LoRA freezes all the original weights and adds a small trainable "correction" next to selected weight matrices. If a layer's original matrix is <i>W</i>, the layer now computes with <i>W</i> + <i>B</i>·<i>A</i>, where <i>A</i> and <i>B</i> are two thin matrices. Only <i>A</i> and <i>B</i> are trained.</p>
+
+<figure>
+<svg viewBox="0 0 640 196" width="92%" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="58" width="80" height="58" rx="4" fill="#fff" stroke="#999"/>
+  <text x="60" y="84" text-anchor="middle" font-size="12">input</text><text x="60" y="100" text-anchor="middle" font-size="11" fill="#666">2,048 numbers</text>
+  <line x1="100" y1="87" x2="140" y2="87" stroke="#888"/>
+  <line x1="140" y1="40" x2="140" y2="140" stroke="#888"/>
+  <line x1="140" y1="40" x2="175" y2="40" stroke="#888" marker-end="url(#a)"/>
+  <line x1="140" y1="140" x2="175" y2="140" stroke="#888" marker-end="url(#a)"/>
+  <rect x="178" y="12" width="190" height="56" rx="4" fill="#ececea" stroke="#999"/>
+  <text x="273" y="36" text-anchor="middle" font-size="13" font-weight="bold">W  (frozen)</text>
+  <text x="273" y="54" text-anchor="middle" font-size="11" fill="#555">2,048 × 2,048 = 4.2M numbers</text>
+  <rect x="178" y="112" width="80" height="56" rx="4" fill="#f6ead9" stroke="#a26327"/>
+  <text x="218" y="136" text-anchor="middle" font-size="13" font-weight="bold" fill="#a26327">A</text>
+  <text x="218" y="154" text-anchor="middle" font-size="10" fill="#555">16 × 2,048</text>
+  <line x1="258" y1="140" x2="285" y2="140" stroke="#888" marker-end="url(#a)"/>
+  <rect x="288" y="112" width="80" height="56" rx="4" fill="#f6ead9" stroke="#a26327"/>
+  <text x="328" y="136" text-anchor="middle" font-size="13" font-weight="bold" fill="#a26327">B</text>
+  <text x="328" y="154" text-anchor="middle" font-size="10" fill="#555">2,048 × 16</text>
+  <line x1="368" y1="40" x2="420" y2="80" stroke="#888" marker-end="url(#a)"/>
+  <line x1="368" y1="140" x2="420" y2="98" stroke="#888" marker-end="url(#a)"/>
+  <circle cx="434" cy="89" r="14" fill="#fff" stroke="#888"/><text x="434" y="94" text-anchor="middle" font-size="16">+</text>
+  <line x1="448" y1="89" x2="488" y2="89" stroke="#888" marker-end="url(#a)"/>
+  <rect x="490" y="62" width="130" height="54" rx="4" fill="#fff" stroke="#999"/>
+  <text x="555" y="86" text-anchor="middle" font-size="12">output</text><text x="555" y="102" text-anchor="middle" font-size="10" fill="#666">original + correction</text>
+  <text x="273" y="188" text-anchor="middle" font-size="10.5" fill="#a26327">trainable: 16 × (2,048 + 2,048) = 65,536 numbers, 1.6% of W</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker></defs>
+</svg>
+<figcaption>LoRA on one 2,048 × 2,048 attention matrix. The frozen matrix <i>W</i> still does its usual job. The input also takes a detour through <i>A</i>, which squeezes 2,048 numbers down to 16, and <i>B</i>, which expands them back to 2,048. The detour's output is added as a correction.</figcaption>
+</figure>
+
+<div class="box"><div class="box-title">Intuition</div>
+<p>The "rank" (16 for us) is the width of that squeeze. A rank-16 correction can only push the layer's behavior along 16 independent directions. The bet behind LoRA is that adapting a capable model to a new task does not require rewriting everything. A small number of well-chosen adjustments is enough, much as a skilled writer can adapt to a new style without relearning the language.</p></div>
+
+<p><b>Counting the trainable numbers.</b> We attach adapters to all seven weight matrices in each of the 24 layers: four attention matrices (2,048 × 2,048) and three feed-forward matrices (2,048 × 8,192 or 8,192 × 2,048). Per layer that is 4 × 16 × (2,048 + 2,048) + 3 × 16 × (2,048 + 8,192) = 753,664 numbers. Across 24 layers that is exactly <b>18,087,936 ≈ 18.1M</b>, about 1.06% of the model.</p>
+<p><b>Other settings.</b> The correction is multiplied by a fixed scale, alpha / rank = 32 / 16 = 2. <b>Dropout</b> of 5% randomly blanks a few inputs to the adapter during training, a standard guard against memorizing the training set. Adapters are kept in 32-bit precision.</p>
+<p><b>Why LoRA saves memory.</b> Gradients and AdamW averages are needed only for the 18.1M adapter numbers, not for 1.71B weights. The frozen model can also be held in 16-bit precision (2 bytes per weight). Measured peak: <b>6.1 GiB</b>, against 31.4 GiB for full fine-tuning. The saved adapter is a <b>76 MB</b> file. After training, <i>B</i>·<i>A</i> can be <b>merged</b> into <i>W</i>, giving a model exactly the same size and speed as the original.</p>
+
+<h3>2.5 QLoRA (Quantized LoRA)</h3>
+<p>QLoRA trains the same adapters as LoRA but stores the frozen model in a <b>4-bit</b> format called <b>NF4</b>, instead of 16 bits. During computation each block of weights is temporarily expanded back to 16 bits.</p>
+<div class="box"><div class="box-title">Intuition: what 4-bit NF4 storage does</div>
+<ul>
+  <li>Four bits can represent only 16 different values. Every weight gets rounded to one of 16 allowed levels.</li>
+  <li>Trained weights follow a bell curve: most are near zero, few are large. <b>NF4 (4-bit NormalFloat)</b> places its 16 levels to match that shape, packed tightly near zero and spread out at the extremes, so each level gets used about equally often and little precision is wasted.</li>
+  <li>Weights are rounded in small blocks, each with its own scale factor, so one unusually large weight only hurts precision inside its own block. <b>Double quantization</b>, which we used, also compresses those scale factors.</li>
+</ul>
+<p>The result: the big weight matrices take about a quarter of the memory. The cost is rounding error, so the model gets somewhat worse <em>before any training starts</em>. That is why we also score the untuned 4-bit model (section 8.2).</p></div>
+<p>Measured peak training memory: <b>4.7 GiB</b>, 6.8× less than full fine-tuning.</p>
+
+<h3>2.6 Number formats in one table</h3>
+<table>
+  <tr><th>Format</th><th>Bits per number</th><th>Where we use it</th><th>Intuition</th></tr>
+  <tr><td>fp32</td><td>32</td><td>Full FT's master weights; adapters</td><td>Very precise and very wide range; expensive.</td></tr>
+  <tr><td>bf16 ("brain float 16")</td><td>16</td><td>Most computation; LoRA's frozen model; saved models</td><td>Keeps fp32's range but with fewer digits of precision. Good enough for neural networks at half the memory.</td></tr>
+  <tr><td>NF4</td><td>4</td><td>QLoRA's frozen model</td><td>Only 16 levels, chosen to fit the bell-curve shape of weights.</td></tr>
+</table>
+
+<!-- ============================== 3 ============================== -->
+<h2 class="newpage">3. The data and the benchmarks</h2>
+
+<h3>3.1 GSM8K: the task we teach</h3>
+<p>GSM8K is a set of 8,792 grade-school math word problems written by people, each with a worked solution that ends in the final answer after <code>####</code>. Example: "Natalia sold clips to 48 friends in April, and then she sold half as many clips in May. How many clips did she sell altogether?" The solution walks through 48 / 2 = 24 and 48 + 24 = 72, then ends <code>#### 72</code>. Problems take 2 to 8 steps of basic arithmetic. Solving them requires reading carefully and chaining steps, not advanced math.</p>
+<ul>
+  <li>The dataset's authors split it into <b>7,473 training</b> and <b>1,319 test</b> problems. We never train on the test problems; they are the final exam.</li>
+  <li>We set aside <b>500 random training problems as a validation set</b> (fixed random seed 42). Validation is a practice exam we can look at as often as we like, to make choices such as the learning rate, without ever peeking at the final exam.</li>
+  <li>That left 6,973 training problems. We removed 11 that overlapped validation or test questions, leaving <b>6,962</b>.</li>
+  <li>We removed the calculator annotations embedded in the original solutions (such as <code>&lt;&lt;48/2=24&gt;&gt;</code>), so the model learns to write ordinary solutions.</li>
+</ul>
+
+<h3>3.2 How a training example looks to the model</h3>
+<pre>Question: Natalia sold clips to 48 friends in April, and then she sold half as many
+clips in May. How many clips did she sell altogether?
+Answer: Natalia sold 48/2 = 24 clips in May.
+Natalia sold 48+24 = 72 clips altogether in April and May.
+#### 72&lt;end of text&gt;</pre>
+<p>SmolLM2-1.7B is a <b>base</b> model, not a chat assistant, so we use this plain "Question: … Answer:" format rather than a chat template. During training the loss is computed <b>only on the answer part</b>. The question tokens are masked out, so the model is graded on writing solutions, not on predicting the question text.</p>
+<div class="box why"><div class="box-title">Why this choice</div>
+<p>Masking the question focuses all the learning on the skill we care about, producing a correct solution. Using one shared prompt function for training and every evaluation (<code>src/adaptai/prompts.py</code>) guarantees the model is tested in exactly the format it was trained on.</p></div>
+
+<h3>3.3 MMLU: knowledge across school subjects</h3>
+<p>MMLU is a large multiple-choice exam (four options, A to D) covering 57 subjects. We use 14 of them, 3,740 questions in total, in two groups:</p>
+<ul>
+  <li><b>MMLU math (1,064 questions; 5 subjects)</b>: abstract algebra, college math, elementary math, high-school math and high-school statistics. Role: <b>transfer</b>. Does better GSM8K math carry over to a different style of math question?</li>
+  <li><b>MMLU non-math (2,676 questions; 9 subjects)</b>: high-school European, US and world history, prehistory, anatomy, college and high-school biology, high-school and professional psychology. Role: <b>forgetting</b>. Math training never teaches these, so a drop here means lost knowledge.</li>
+</ul>
+<p>Each question is asked "5-shot": the prompt first shows five solved questions from the same subject, then the real question. Random guessing scores 25%.</p>
+
+<h3>3.4 HellaSwag: everyday common sense</h3>
+<p>Each HellaSwag item describes an everyday situation and offers four possible continuations, only one of which makes sense (for example, how someone continues after picking up a bowling ball). We use all 10,042 validation items. Random guessing scores 25%. Role: <b>forgetting</b> of common-sense reasoning.</p>
+
+<h3>3.5 The three roles, and what each benchmark misses</h3>
+<table>
+  <tr><th>Benchmark</th><th>Role</th><th class="num">Questions</th><th>Untuned SmolLM2 accuracy</th><th>What it misses</th></tr>
+  <tr><td>GSM8K test</td><td>Learning</td><td class="num">1,319</td><td>8.8% (29.0% with four worked examples)</td><td>Whether the reasoning steps are right; only the final number is checked</td></tr>
+  <tr><td>MMLU math</td><td>Transfer</td><td class="num">1,064</td><td>36.8%</td><td>Open-ended problem solving</td></tr>
+  <tr><td>MMLU non-math</td><td>Forgetting</td><td class="num">2,676</td><td>57.7%</td><td>Writing, chat, code and safety behavior</td></tr>
+  <tr><td>HellaSwag</td><td>Forgetting</td><td class="num">10,042</td><td>70.3%</td><td>Same as above</td></tr>
+</table>
+<p>The untuned model scores well above the 25% guessing level on the forgetting tests, which matters: there is real knowledge there to lose, so a lack of forgetting is meaningful.</p>
+
+<!-- ============================== 4 ============================== -->
+<h2 class="newpage">4. The models: why Qwen first, and why we switched</h2>
+
+<h3>4.1 Why we started with Qwen2.5-1.5B-Instruct</h3>
+<p>The project proposal chose Qwen2.5-1.5B-Instruct: a strong, small, openly available model whose full fine-tuning fits on one 40 GB A100 (32.5 GiB peak). On the official GSM8K test it scored 72.9%, matching its published 73.2%. That confirmed our evaluation code was sound.</p>
+
+<h3>4.2 The warning sign</h3>
+<p>On our 500 validation questions, which come from GSM8K's <em>training</em> half, the same model scored <b>84.4%</b>, 11.5 points higher than on the test half.</p>
+<div class="box"><div class="box-title">Intuition: why a gap means the model had seen the questions</div>
+<p>If the training and test questions are equally hard, a model that has never seen either should score about the same on both, like a student taking two halves of the same exam. A model that does much better only on the half that is publicly used as training data has most likely studied that half. The two halves are only marginally different in difficulty: test solutions average 3.66 steps versus 3.58 in training, and adjusting Qwen's test score to the validation set's mix of difficulty raises it only from 72.9% to 73.6%. SmolLM2, run through the same pipeline, scores 8.8% on both halves.</p></div>
+
+<h3>4.3 The direct evidence: it could nearly recite the training questions</h3>
+<p>We measured how predictable each question's own wording is to the model. For training-half questions, Qwen gave each actual next word about a <b>76% chance</b> on average. For test questions, about <b>10%</b>. In other words, it could nearly recite questions it had been trained on. SmolLM2 showed 16% versus 13%, a mild difference.</p>
+<p>Technically, we used the <b>Min-K% probe</b> (Shi et al., 2023). For each question, it averages the log-probabilities of the 20% of tokens the model found least likely. Memorized text has no surprising tokens, so even its "hardest" tokens score high. We then asked how well that score separates training questions from test questions, measured by <b>AUC</b>: 0.5 means "cannot tell them apart", 1.0 means "perfectly separates them". Qwen scored 1.00 (both the chat model and its base model, so the exposure happened during pre-training). SmolLM2 scored 0.615.</p>
+
+<h3>4.4 What fine-tuning did to Qwen</h3>
+<p>Fine-tuning Qwen on GSM8K made its official test score <b>worse</b>: −15.2 points with Full FT, −13.2 with LoRA and −18.0 with QLoRA. Reading the answers that flipped from right to wrong showed why. The model already knew the training questions, so the only new thing it could learn was the <em>style</em> of the reference solutions, which are much shorter than Qwen's natural answers. The median answer length on those lost questions fell from about 291 tokens to about 95, close to the reference solutions' 86, and the shorter answers made more arithmetic mistakes. A run adding the MetaMathQA dataset still lost 6.3 points. A model that already knows the benchmark cannot show what fine-tuning teaches, so we switched models.</p>
+
+<h3>4.5 Why SmolLM2-1.7B</h3>
+<p>We screened candidate models on two things: low exposure to GSM8K, and real general knowledge (MMLU clearly above 25%). Without the second, there is nothing to forget, and the forgetting half of the study becomes meaningless.</p>
+<ul>
+  <li>Four less-exposed models (Pythia-1.4B, TinyLlama v1.1, SmolLM-1.7B, OLMo-1B) scored only 26–31% on MMLU, close to guessing.</li>
+  <li><b>SmolLM2-1.7B</b> scored 50.9% on the MMLU screen, showed only mild exposure, started at 8.8% on GSM8K (lots of room to learn), and is close in size to the proposal's model.</li>
+</ul>
+<p><b>Disclosure.</b> SmolLM2's pre-training data reportedly includes GSM8K-style material (AugGSM8K, MetaMathQA). So the accurate claim is "not memorized", not "never seen".</p>
+
+<!-- ============================== 5 ============================== -->
+<h2 class="newpage">5. How training works in this project</h2>
+
+<figure>
+<svg viewBox="0 0 660 118" width="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker></defs>
+  <g font-size="11">
+    <rect x="2" y="20" width="96" height="78" rx="4" fill="#fff" stroke="#999"/><text x="50" y="40" text-anchor="middle" font-weight="bold">1. Split</text><text x="50" y="58" text-anchor="middle" fill="#555">6,962 train</text><text x="50" y="72" text-anchor="middle" fill="#555">500 validation</text><text x="50" y="86" text-anchor="middle" fill="#555">1,319 test</text>
+    <line x1="98" y1="59" x2="112" y2="59" stroke="#888" marker-end="url(#b)"/>
+    <rect x="114" y="20" width="96" height="78" rx="4" fill="#fff" stroke="#999"/><text x="162" y="40" text-anchor="middle" font-weight="bold">2. Pilot gate</text><text x="162" y="58" text-anchor="middle" fill="#555">does training</text><text x="162" y="72" text-anchor="middle" fill="#555">work at all?</text>
+    <line x1="210" y1="59" x2="224" y2="59" stroke="#888" marker-end="url(#b)"/>
+    <rect x="226" y="20" width="96" height="78" rx="4" fill="#fff" stroke="#999"/><text x="274" y="40" text-anchor="middle" font-weight="bold">3. Rate search</text><text x="274" y="58" text-anchor="middle" fill="#555">per method,</text><text x="274" y="72" text-anchor="middle" fill="#555">on validation;</text><text x="274" y="86" text-anchor="middle" fill="#555">then freeze</text>
+    <line x1="322" y1="59" x2="336" y2="59" stroke="#888" marker-end="url(#b)"/>
+    <rect x="338" y="20" width="96" height="78" rx="4" fill="#fff" stroke="#999"/><text x="386" y="40" text-anchor="middle" font-weight="bold">4. Train 9</text><text x="386" y="58" text-anchor="middle" fill="#555">3 methods ×</text><text x="386" y="72" text-anchor="middle" fill="#555">3 seeds, with</text><text x="386" y="86" text-anchor="middle" fill="#555">resume</text>
+    <line x1="434" y1="59" x2="448" y2="59" stroke="#888" marker-end="url(#b)"/>
+    <rect x="450" y="20" width="96" height="78" rx="4" fill="#fff" stroke="#999"/><text x="498" y="40" text-anchor="middle" font-weight="bold">5. Evaluate</text><text x="498" y="58" text-anchor="middle" fill="#555">GSM8K, MMLU,</text><text x="498" y="72" text-anchor="middle" fill="#555">HellaSwag</text>
+    <line x1="546" y1="59" x2="560" y2="59" stroke="#888" marker-end="url(#b)"/>
+    <rect x="562" y="20" width="96" height="78" rx="4" fill="#fff" stroke="#999"/><text x="610" y="40" text-anchor="middle" font-weight="bold">6. Compare</text><text x="610" y="58" text-anchor="middle" fill="#555">paired bootstrap,</text><text x="610" y="72" text-anchor="middle" fill="#555">pre-set rules</text>
+  </g>
+</svg>
+<figcaption>The pipeline. Everything up to step 3 uses only training and validation data. The test set is touched only in step 5.</figcaption>
+</figure>
+
+<h3>5.1 One recipe for every method</h3>
+<p>To compare methods fairly, everything except the method itself is held fixed:</p>
+<table>
+  <tr><th>Setting</th><th>Value</th><th>Plain-language meaning</th></tr>
+  <tr><td>Training data</td><td>6,962 GSM8K problems</td><td>Same examples, same order rules, for every method</td></tr>
+  <tr><td>Epochs</td><td>3</td><td>Each problem is seen three times</td></tr>
+  <tr><td>Effective batch</td><td>32 = 8 × 4</td><td>The GPU processes 8 examples at a time and adds up gradients over 4 such micro-batches before each update (<b>gradient accumulation</b>), as if it had processed 32 at once</td></tr>
+  <tr><td>Optimizer steps</td><td>654 per run</td><td>3 epochs × 6,962 / 32</td></tr>
+  <tr><td>Learning-rate schedule</td><td>Cosine, 3% warm-up</td><td>The step size rises over the first 20 steps, then glides smoothly down to zero by the end, like slowing a car gently rather than braking</td></tr>
+  <tr><td>Gradient clipping</td><td>1.0</td><td>Caps any single update that is unusually large, preventing one odd batch from derailing training</td></tr>
+  <tr><td>Max length</td><td>512 tokens</td><td>Every example fits; none is cut off</td></tr>
+  <tr><td>Precision</td><td>bf16 mixed precision</td><td>Computation in 16-bit for speed, with 32-bit where accuracy matters</td></tr>
+  <tr><td>Gradient checkpointing</td><td>On</td><td>Saves memory by recomputing some intermediate values during the backward pass instead of storing them all</td></tr>
+</table>
+
+<h3>5.2 Choosing each method's learning rate</h3>
+<p>The learning rate is the single most important setting, and the best value differs by method. Adapters typically need much larger steps than full fine-tuning, because they move far fewer numbers. Giving every method the same rate would unfairly favor one. So each method got its own small search on <b>seed 0</b>: four rates, plus one more if the best rate sat at the edge of the range.</p>
+<ul>
+  <li>Full FT: 2.5e-6 to 5e-5. Best <b>5e-6</b> (44.0% on validation). The extra edge trial at 2.5e-6 was included.</li>
+  <li>LoRA: 5e-5 to 5e-4. Best <b>1e-4</b> (44.6%).</li>
+  <li>QLoRA: 5e-5 to 5e-4. Best <b>2e-4</b> (42.4%).</li>
+</ul>
+<p>The rule: the highest validation accuracy wins, and lower validation loss breaks a tie. The chosen rates were written to a file and <b>frozen before any tuned SmolLM2 model was scored on the test set</b>.</p>
+<figure><img src="../slides/figures/lr_search.png" style="width:88%">
+<figcaption>Validation accuracy for each learning rate tried (seed 0, 500 validation questions). Circles mark the frozen choices.</figcaption></figure>
+<div class="box why"><div class="box-title">Why this choice</div>
+<p>If we chose settings by looking at test scores, we would be fitting the final exam, and the reported scores would be optimistic. Using validation for every decision, then touching the test set once, keeps the test result honest.</p></div>
+
+<h3>5.3 The pilot gate</h3>
+<p>Before spending money on the full study, one cheap LoRA run had to prove that training worked at all. The gate required at least a 3-point gain over the untuned model on validation. The pilot scored <b>44.0%</b> (220 of 500), against 8.8% untuned and 32.6% with four worked examples, so it cleared the gate easily.</p>
+
+<h3>5.4 Seeds: why three runs per method</h3>
+<p>A <b>seed</b> fixes the random choices in a training run, such as the order of examples and the adapters' starting values. Different seeds give slightly different models. One run could be lucky or unlucky, so each method was trained with three seeds (1, 2, 3), for <b>nine main runs</b>. The spread across seeds tells us how much a result can wobble by chance.</p>
+
+<h3>5.5 Hardware and resilience</h3>
+<p>Everything ran in sequence on one <b>spot A100 40 GB GPU</b> in Google Cloud at $2.23 per hour, because our quota allowed one GPU at a time. "Spot" machines are cheap but can be taken back by the provider at any moment (<b>preemption</b>). The pipeline therefore saved a checkpoint every 100 steps for adapters (every 327 for full fine-tuning), copied checkpoints to cloud storage every five minutes, and resumed from the last complete checkpoint after an interruption. Four preemptions cost about two hours but no finished work.</p>
+
+
+
+<!-- ============================== 6 ============================== -->
+<h2 class="newpage">6. How evaluation works</h2>
+
+<h3>6.1 GSM8K: generate an answer, then check the number</h3>
+<p>The model writes a full solution, up to 512 new tokens, using <b>greedy decoding</b>. We then extract its final number and compare it with the answer key.</p>
+<div class="box"><div class="box-title">Intuition: greedy decoding</div>
+<p>At each step the model gives a probability to every possible next token. Greedy decoding always takes the single most likely one. Other methods sample randomly in proportion to the probabilities, which is more creative but gives a different answer each time. Greedy decoding is <b>deterministic</b>: the same model and question always give the same answer. Differences between methods then come from the models, not from dice rolls, and each question costs one answer instead of many.</p></div>
+<p><b>Answer extraction.</b> The <b>flexible</b> rule (our main metric) looks for the number after <code>####</code>; if there is none, a number in <code>\boxed{}</code>; otherwise the last number in the text. The <b>strict</b> rule accepts only <code>####</code>. An answer with no number counts as wrong. We also report the parse-failure rate and how often answers hit the 512-token limit (<b>truncation</b>). This keeps formatting changes visible separately from math changes.</p>
+<div class="box why"><div class="box-title">Why this choice</div>
+<p>A model can give the right number in ordinary prose without using the <code>####</code> marker. Untuned Qwen scored 72.9% with the flexible rule but only 1.6% with the strict rule. Strict scoring alone would have measured formatting, not math. After training, SmolLM2's flexible and strict scores were nearly identical (36.8% and 36.8% for Full FT), because training also taught the <code>####</code> format.</p></div>
+
+<h3>6.2 Baselines: zero-shot and four-shot</h3>
+<p><b>Zero-shot</b> means the untuned model sees only the question: 8.8%. <b>Four-shot</b> means the prompt first shows four solved examples (the first four training problems, with their worked solutions), then the real question: 29.0%. The four examples teach the format on the spot, without any training. A tuned model that only beat the zero-shot score might just have learned the answer format. Beating the four-shot score shows it learned more than format.</p>
+
+<h3>6.3 Inference engines and why baselines are "engine-matched"</h3>
+<p>We generate answers with two software engines: <b>vLLM</b>, a fast serving engine used for most models, and <b>Hugging Face transformers</b>, slower but able to run QLoRA exactly as it was trained (4-bit model plus attached adapter). Tiny numerical differences between engines can flip near-tied word choices. The untuned model scores 8.8% on vLLM and 8.3% on Hugging Face. So each tuned model is compared with the untuned model <b>on the same engine</b>.</p>
+<div class="box check"><div class="box-title">Check</div>
+<p>We tried <b>merging</b> QLoRA's adapter into a normal 16-bit model so it could run on vLLM like the others. We compared the merged model with the model as trained, and in 6 of 7 checks the merged version changed answers beyond our tolerance. So QLoRA was always scored as trained, on Hugging Face, against a Hugging Face baseline.</p></div>
+
+<h3>6.4 MMLU: score the answer letters, do not generate</h3>
+<p>For MMLU the model does not write anything. After the 5-shot prompt and the question with its four options, the prompt ends with "Answer:". We read the probability the model gives to the next token being " A", " B", " C" or " D", and its choice is the most likely letter.</p>
+<div class="box"><div class="box-title">Intuition: log-probability</div>
+<p>A probability like 0.8 can also be written as its logarithm, log(0.8) ≈ −0.22. Log-probabilities are used because multiplying many small probabilities (one per token) becomes adding their logs, which is numerically stable. Higher (closer to zero) means "more likely to the model". Comparing log-probabilities of A/B/C/D is the same as comparing their probabilities.</p></div>
+
+<h3>6.5 HellaSwag: score each ending, averaged per token</h3>
+<p>For each of the four endings we compute the model's log-probability of every token in that ending, given the situation, and <b>average</b> them. The ending with the highest average wins. We average rather than add because adding would punish longer endings simply for having more tokens.</p>
+<div class="box why"><div class="box-title">Why score choices instead of generating text</div>
+<p>Generated text must be parsed, and fine-tuning changes writing style, as we saw with Qwen's shorter answers. If MMLU and HellaSwag were scored from generated text, a change in style could look like forgetting. Scoring the options directly means there is no text to parse and no AI judge whose biases could leak in. The same rule applies before and after training.</p></div>
+
+<!-- ============================== 7 ============================== -->
+<h2 class="newpage">7. Statistics: deciding whether a difference is real</h2>
+
+<h3>7.1 The problem: two sources of noise</h3>
+<p>Suppose LoRA scores 36.0% and QLoRA 35.0%. Is QLoRA worse, or did it just get luckier or unluckier questions and training runs? Two things could change the numbers if we ran the study again: <b>which questions</b> happen to be in the test set, and <b>which random seeds</b> the training used. A good uncertainty estimate must include both.</p>
+
+<h3>7.2 The paired bootstrap</h3>
+<div class="box"><div class="box-title">Intuition</div>
+<p>We cannot rerun the world, so we simulate it from our own data. Each round: (1) draw 3 seeds at random, with replacement, from our 3 runs (so a seed can be picked twice); (2) draw the test questions at random, with replacement, from the real ones; (3) recompute the difference between the two methods on this "alternate" study. We do this <b>10,000 times</b>. The middle 95% of the 10,000 differences is the <b>95% confidence interval</b>: a range that reflects how much the result could plausibly wobble.</p></div>
+<p><b>"Paired"</b> means both methods are resampled with the <em>same</em> questions and the same seed draws in each round. That cancels out question difficulty: if a round happens to draw many hard questions, both methods face them. It makes the comparison much more sensitive than comparing two separate averages. For MMLU, questions are resampled within each subject, so every round keeps the same subject mix.</p>
+
+<h3>7.3 The "real difference" rule (fixed in advance)</h3>
+<p>A difference between two methods counts as <b>real</b> only if both conditions hold:</p>
+<ol>
+  <li>it is larger than the spread between the best and worst seed of each method, and</li>
+  <li>its 95% interval excludes zero.</li>
+</ol>
+<p>The first condition stops us from calling something an effect when ordinary run-to-run variation is just as large.</p>
+
+<h3>7.4 Recovery ratio (H1)</h3>
+<p>Each method's <b>gain</b> is its GSM8K test score minus the untuned model's score on the same engine. The recovery ratio is the adapter's gain divided by full fine-tuning's gain. LoRA: 27.2 / 28.0 = <b>97%</b>. QLoRA: 26.7 / 28.0 = <b>95%</b>. Its interval comes from the same bootstrap. H1 counts as supported if even the lower end of the interval clears 80%. Both did: 89% and 87%.</p>
+
+<h3>7.5 Equivalence within ±2 points</h3>
+<p>Failing to find a difference is not the same as showing two things are equal. To claim QLoRA is <em>similar</em> to LoRA, the whole 95% interval for their difference must sit inside −2 to +2 points. QLoRA − LoRA is −1.0, with interval [−3.1, +1.1]. That interval crosses −2, so the question is <b>unresolved</b>: we cannot say QLoRA is worse, but we also cannot say it is within 2 points. More seeds would tighten the interval.</p>
+
+<h3>7.6 Splitting QLoRA's change into two parts</h3>
+<p>QLoRA's final score differs from the original model for two reasons: the 4-bit compression and the training. We measure each separately:</p>
+<ul>
+  <li><b>compression</b> = untuned 4-bit model − untuned 16-bit model</li>
+  <li><b>fine-tuning</b> = QLoRA − untuned 4-bit model</li>
+</ul>
+<p>The two parts add up to the total change, and each gets its own bootstrap interval.</p>
+
+<!-- ============================== 8 ============================== -->
+<h2 class="newpage">8. Results</h2>
+
+<h3>8.1 Learning: did the methods learn math?</h3>
+<figure><img src="../slides/figures/main_learning.png" style="width:80%">
+<figcaption>GSM8K test accuracy, mean of three seeds (dots are individual seeds). Lines show the untuned model zero-shot (8.8%) and with four worked examples (29.0%).</figcaption></figure>
+<table>
+  <tr><th>Method</th><th class="num">GSM8K test</th><th class="num">Gain (engine-matched)</th><th class="num">Share of Full FT's gain [95% CI]</th></tr>
+  <tr><td class="full">Full FT</td><td class="num">36.8%</td><td class="num">+28.0</td><td class="num">(reference)</td></tr>
+  <tr><td class="lora">LoRA</td><td class="num">36.0%</td><td class="num">+27.2</td><td class="num">97% [89%, 106%]</td></tr>
+  <tr><td class="qlora">QLoRA</td><td class="num">35.0%</td><td class="num">+26.7</td><td class="num">95% [87%, 105%]</td></tr>
+</table>
+<p>All three methods more than quadrupled the zero-shot score and beat the four-worked-examples baseline by 6 to 8 points, so they learned math, not just the format. Pairwise differences were all within two points with intervals crossing zero: Full − LoRA +0.8 [−1.6, +3.1]; Full − QLoRA +1.8 [−0.6, +4.3]; QLoRA − LoRA −1.0 [−3.1, +1.1]. <b>No method was detectably better.</b></p>
+
+<h3>8.2 Forgetting: did the methods lose other knowledge?</h3>
+<table>
+  <tr><th>Accuracy (%)</th><th class="num">16-bit start</th><th class="num">4-bit start</th><th class="num">Full FT</th><th class="num">LoRA</th><th class="num">QLoRA</th><th class="num">Guessing</th></tr>
+  <tr><td>MMLU non-math</td><td class="num">57.7</td><td class="num">50.9</td><td class="num">58.0</td><td class="num">57.1</td><td class="num">53.2</td><td class="num">25</td></tr>
+  <tr><td>HellaSwag</td><td class="num">70.3</td><td class="num">69.7</td><td class="num">70.9</td><td class="num">71.3</td><td class="num">70.9</td><td class="num">25</td></tr>
+  <tr><td>MMLU math (transfer)</td><td class="num">36.8</td><td class="num">30.1</td><td class="num">35.7</td><td class="num">36.0</td><td class="num">32.0</td><td class="num">25</td></tr>
+</table>
+<figure><img src="../slides/google/forgetting_effects.png" style="width:92%">
+<figcaption>The change caused by fine-tuning, measured from each method's own starting point (16-bit for Full FT and LoRA, 4-bit for QLoRA). Labels show accuracy before → after. Lines are 95% intervals.</figcaption></figure>
+<ul>
+  <li><b>No detectable forgetting from fine-tuning.</b> No interval lies entirely below zero. HellaSwag rose slightly for every method. Full FT and LoRA moved less than a point on non-math MMLU.</li>
+  <li><b>H2 (adapters forget less) was not supported.</b> Full FT − LoRA was +0.9 [+0.1, +1.7] on non-math MMLU (Full FT slightly better) and −0.5 [−0.8, −0.2] on HellaSwag (LoRA slightly better). Both differences are real by our rule, but under one point and in opposite directions. On MMLU math the gap was −0.3 [−2.1, +1.4], no detectable difference.</li>
+  <li><b>QLoRA's lower MMLU scores come from compression.</b> Split into its two parts (section 7.6), QLoRA's −4.5-point change on non-math MMLU is −6.8 [−8.6, −5.1] from compression and +2.3 [+0.8, +3.8] from fine-tuning. Training actually recovered part of what compression lost.</li>
+</ul>
+<figure><img src="../slides/figures/qlora_decomposition.png" style="width:86%">
+<figcaption>QLoRA's change split into compression (4-bit − 16-bit, untuned) and fine-tuning (QLoRA − untuned 4-bit). Whiskers are 95% intervals. The MMLU math fine-tuning interval crosses zero.</figcaption></figure>
+<div class="box"><div class="box-title">Why so little forgetting? (possible reasons, not yet tested)</div>
+<p>Training was short (654 steps), and the math it taught resembles data SmolLM2 already saw in pre-training, so the model may not have needed to disturb much else. For the report we plan to retrain at 4× the learning rate to see whether forgetting appears under stronger updates.</p></div>
+
+<h3>8.3 Cost: memory, speed, storage, dollars</h3>
+<figure><img src="../slides/figures/training_cost.png" style="width:84%">
+<figcaption>Controlled benchmark on the same A100, with every batch padded to 512 tokens: seconds per optimizer step and peak GPU memory. Step times varied by at most 0.004 s across 3 × 50 timed steps.</figcaption></figure>
+<table>
+  <tr><th></th><th class="num">Full FT</th><th class="num">LoRA</th><th class="num">QLoRA</th></tr>
+  <tr><td>Seconds per step</td><td class="num">1.922</td><td class="num">2.238 (+16%)</td><td class="num">2.870 (+49%)</td></tr>
+  <tr><td>Peak training memory</td><td class="num">31.4 GiB</td><td class="num">6.1 GiB (5.1× less)</td><td class="num">4.7 GiB (6.8× less)</td></tr>
+  <tr><td>One complete training run</td><td class="num">13.7 min, $0.51</td><td class="num">16.6 min, $0.62</td><td class="num">22.1 min, $0.82</td></tr>
+  <tr><td>Rate search + one run</td><td class="num">$3.05 (5 trials)</td><td class="num">$3.04 (4 trials)</td><td class="num">$4.03 (4 trials)</td></tr>
+  <tr><td>Saved per task</td><td class="num">3.43 GB</td><td class="num">76 MB</td><td class="num">76 MB</td></tr>
+  <tr><td>A100 cost per 1,000 test answers</td><td class="num">$0.025 (vLLM)</td><td class="num">$0.022 (vLLM)</td><td class="num">$0.52 (Hugging Face)</td></tr>
+</table>
+<ul>
+  <li><b>Why adapters use less memory:</b> no gradients or optimizer averages for the 1.71B frozen weights (section 2.3), and for QLoRA the frozen weights shrink to 4 bits.</li>
+  <li><b>Why adapters were slower per step here</b> (likely reasons): the backward pass still has to flow through the whole frozen network; the many small adapter computations add overhead; and QLoRA must expand its 4-bit weights back to 16 bits on every pass. Full FT's large, regular matrix operations run very efficiently on an A100.</li>
+  <li><b>Serving:</b> a merged LoRA model is the same size and speed as a fully fine-tuned one (about 2 cents per thousand answers in our runs, model loading included). QLoRA's 52 cents reflects the slower engine it had to run on, so it is not a like-for-like price. A proper serving benchmark on an L4 GPU is planned for the final report.</li>
+  <li><b>Total spend:</b> 25.88 spot A100 hours, $57.71 (Qwen 12.89 h, $28.74; SmolLM2 12.99 h, $28.97), plus about $12–15 of storage, against a proposal budget of $176.48.</li>
+</ul>
+
+<h3>8.4 Verdicts</h3>
+<table>
+  <tr><th>Hypothesis</th><th>Verdict</th><th>Evidence</th></tr>
+  <tr><td>H1: adapters recover ≥ 80% of Full FT's gain</td><td><b>Supported</b> for LoRA and QLoRA</td><td>Interval lower bounds 89% and 87%</td></tr>
+  <tr><td>H1: QLoRA within ±2 points of LoRA</td><td><b>Unresolved</b></td><td>QLoRA − LoRA −1.0 [−3.1, +1.1] crosses −2</td></tr>
+  <tr><td>H2: adapters forget less than Full FT</td><td><b>Not supported</b></td><td>No detectable forgetting from any method; Full FT vs LoRA gaps under 1 point, opposite directions</td></tr>
+</table>
+
+<!-- ============================== 9 ============================== -->
+<h2 class="newpage">9. Checks we ran on the evaluation itself</h2>
+<p>A result is only as trustworthy as the measurement behind it. These are the checks we ran on our own evaluation:</p>
+<table>
+  <tr><th>Check</th><th>What could go wrong</th><th>What we did and found</th></tr>
+  <tr><td>Benchmark contamination</td><td>A model that has memorized the test cannot show learning</td><td>Accuracy gap and next-word predictability, training-half vs test-half questions. Caught Qwen (84.4% vs 72.9%; 76% vs 10% next-word chance). SmolLM2: 8.8% vs 8.8%; 16% vs 13%.</td></tr>
+  <tr><td>Split difficulty</td><td>The gap might mean the test is harder</td><td>Test solutions average only 2% more steps; matching difficulty moves Qwen's test score only to 73.6%</td></tr>
+  <tr><td>Reproducing published numbers</td><td>A bug in our scoring would distort everything</td><td>Untuned Qwen: 72.9% vs published 73.2%</td></tr>
+  <tr><td>Format vs math</td><td>Training might only teach the <code>####</code> format</td><td>Flexible and strict scores, parse failures and truncation reported; tuned models beat the four-worked-examples baseline by 6–8 points</td></tr>
+  <tr><td>Engine differences</td><td>vLLM and Hugging Face give slightly different answers</td><td>Each tuned model compared with the untuned model on the same engine (8.8% vs 8.3%)</td></tr>
+  <tr><td>Merging QLoRA</td><td>A merged export may not behave like the model as trained</td><td>Merged exports changed answers in 6 of 7 checks, so QLoRA was scored as trained</td></tr>
+  <tr><td>Variance across seeds</td><td>One lucky run could mislead</td><td>3 seeds per method; paired bootstrap; "real difference" rule</td></tr>
+  <tr><td>Tuning to the test</td><td>Choosing settings by test score inflates results</td><td>Learning rates selected on validation; see the <a href="https://github.com/1017tcs1017tcs/adaptai/blob/main/results/variants/smollm2_1p7b/search_summary.csv">validation grid</a> and <a href="https://github.com/1017tcs1017tcs/adaptai/blob/main/configs/variants/smollm2_1p7b.selected_lrs.yaml">saved rates</a></td></tr>
+  <tr><td>Judge bias</td><td>An AI grader could favor some answer styles</td><td>No AI judge: exact-number matching and option scoring only</td></tr>
+</table>
+
+<!-- ============================== 10 ============================== -->
+<h2>10. Limits and next steps</h2>
+<h3>Limits</h3>
+<ul>
+  <li><b>Scope:</b> one 1.7B model, one math dataset, three seeds per method. The results may not hold for larger models or other tasks.</li>
+  <li><b>What the metrics miss:</b> whether the reasoning is correct (only final numbers are checked), and effects on writing, chat, code and safety.</li>
+  <li><b>Mild exposure:</b> SmolLM2 saw GSM8K-style material in pre-training. That could make learning easier and forgetting less likely.</li>
+  <li><b>Learning rates were tuned on seed 0 only.</b> The top two rates differed by only 0.6 to 1.0 points on validation.</li>
+</ul>
+<h3>Planned for the final report</h3>
+<ol>
+  <li>Measure serving speed and cost on an L4 GPU (latency and throughput).</li>
+  <li>Vary adapter rank (4 vs 64) and placement (attention-only vs feed-forward-only), for LoRA and QLoRA.</li>
+  <li>Retrain at 4× the learning rate to see whether forgetting appears under stronger updates.</li>
+  <li>Scan for overlapping 13-word passages between training data and every benchmark, and rerun one job from a fresh copy of the code to confirm it reproduces.</li>
+</ol>
+<p><b>With 10× the budget:</b> repeat the study on a 7–8B model and a second task, with five runs per method, to settle the ±2-point question.</p>
+
+<!-- ============================== 11 ============================== -->
+<h2 class="newpage">11. Glossary</h2>
+<dl class="glossary">
+  <dt>Activations</dt><dd>Intermediate values computed inside the model during a forward pass, kept for the backward pass.</dd>
+  <dt>Adapter</dt><dd>A small trainable add-on attached to a frozen model (LoRA's <i>A</i> and <i>B</i> matrices).</dd>
+  <dt>AdamW</dt><dd>The optimizer: turns gradients into updates, using running averages of each weight's gradient direction and size.</dd>
+  <dt>AUC</dt><dd>Area under the ROC curve. How well a score separates two groups: 0.5 = no better than chance, 1.0 = perfect.</dd>
+  <dt>Base model</dt><dd>A model trained only to continue text, not to follow chat instructions. SmolLM2-1.7B is a base model.</dd>
+  <dt>bf16</dt><dd>16-bit number format with fp32's range but less precision; standard for training.</dd>
+  <dt>Bootstrap</dt><dd>Estimating uncertainty by resampling your own data many times and recomputing the result.</dd>
+  <dt>Checkpoint</dt><dd>A saved snapshot of training, used to resume after an interruption.</dd>
+  <dt>Confidence interval (95%)</dt><dd>The range covering the middle 95% of bootstrap results; a plausible range for the true value.</dd>
+  <dt>Contamination / exposure</dt><dd>A model having seen benchmark questions during its original training.</dd>
+  <dt>Epoch</dt><dd>One full pass over the training data.</dd>
+  <dt>Fine-tuning</dt><dd>Continuing to train a pre-trained model on a specific task.</dd>
+  <dt>Flexible / strict scoring</dt><dd>Flexible accepts the final number in several formats; strict only after <code>####</code>.</dd>
+  <dt>Forgetting</dt><dd>Losing accuracy on skills that were not trained (here, non-math knowledge and common sense).</dd>
+  <dt>Four-shot / zero-shot</dt><dd>Prompting with four worked examples / with the question alone.</dd>
+  <dt>fp32</dt><dd>Standard 32-bit floating-point numbers.</dd>
+  <dt>Gradient</dt><dd>For each weight, the direction and strength of change that would reduce the loss.</dd>
+  <dt>Gradient accumulation</dt><dd>Adding up gradients over several small batches before one update, to mimic a larger batch.</dd>
+  <dt>Gradient checkpointing</dt><dd>Recomputing some activations during the backward pass instead of storing them, to save memory.</dd>
+  <dt>Greedy decoding</dt><dd>Always choosing the most likely next token; deterministic.</dd>
+  <dt>Learning rate</dt><dd>The size of each training step.</dd>
+  <dt>Log-probability</dt><dd>The logarithm of a probability; higher (closer to 0) means more likely.</dd>
+  <dt>LoRA</dt><dd>Low-Rank Adaptation: train a small rank-<i>r</i> correction <i>B</i>·<i>A</i> beside frozen weights.</dd>
+  <dt>Loss</dt><dd>A number measuring how wrong the model's predictions were; training reduces it.</dd>
+  <dt>Merging</dt><dd>Adding a trained adapter's correction permanently into the original weights.</dd>
+  <dt>Min-K% probe</dt><dd>Average log-probability of a text's least likely 20% of tokens; high values suggest the model has seen the text.</dd>
+  <dt>NF4</dt><dd>4-bit NormalFloat: 16 levels spaced to match the bell-curve shape of weights; used by QLoRA.</dd>
+  <dt>Paired comparison</dt><dd>Comparing two methods on the same questions and seed draws, so shared difficulty cancels out.</dd>
+  <dt>Parameter / weight</dt><dd>One of the learned numbers inside the model.</dd>
+  <dt>Percentage point</dt><dd>The difference between two percentages: 35% to 37% is +2 points.</dd>
+  <dt>Preemption</dt><dd>A cloud provider reclaiming a cheap "spot" machine mid-job.</dd>
+  <dt>QLoRA</dt><dd>LoRA adapters trained on a frozen model stored in 4-bit NF4.</dd>
+  <dt>Rank</dt><dd>The width of LoRA's squeeze (16 here): how many independent directions the correction can use.</dd>
+  <dt>Recovery ratio</dt><dd>An adapter's gain divided by full fine-tuning's gain.</dd>
+  <dt>Seed</dt><dd>A number that fixes the random choices in a run, such as data order and starting values.</dd>
+  <dt>Token</dt><dd>A word piece; models read and write text as tokens.</dd>
+  <dt>Validation set</dt><dd>Held-out training questions used for decisions, so the test set stays untouched.</dd>
+  <dt>vLLM / Hugging Face</dt><dd>Two software engines for running models; vLLM is faster, Hugging Face is more flexible.</dd>
+</dl>
+
+</body>
+</html>

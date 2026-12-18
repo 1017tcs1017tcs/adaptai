@@ -1,0 +1,4 @@
+run_id,trainable_params,gsm8k_val_pct,gsm8k_test_pct,mmlu_math_pct,mmlu_non_math_pct,hellaswag_pct
+lora_lr1e-4_s1,18087936,45.8,35.633055,35.432331,57.025411,71.29058
+lora_lr1e-4_s1_r4_all,4521984,41.2,34.420015,35.432331,57.585949,71.061542
+lora_lr1e-4_s1_r16_attn,6291456,42.6,36.846096,34.774436,56.352765,71.260705

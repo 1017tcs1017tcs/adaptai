@@ -1,0 +1,20 @@
+{
+  "run_id": "lora_lr5e-5_s0",
+  "method": "lora",
+  "out_dir": "/home/seantan/adaptai/models/variants/smollm2_1p7b/lora_lr5e-5_s0/model",
+  "base_model": "HuggingFaceTB/SmolLM2-1.7B",
+  "base_revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+  "base": "bf16",
+  "meta": {
+    "timestamp": "2026-12-06T21:21:39+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.20.2",
+    "host": "adaptai-a100",
+    "variant": "smollm2_1p7b",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "evidence_path": "results/variants/smollm2_1p7b/lora_lr5e-5_s0/export.json"
+  }
+}

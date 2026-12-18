@@ -1,0 +1,20 @@
+{
+  "run_id": "lora_lr5e-5_s0",
+  "method": "lora",
+  "out_dir": "/home/seantan/adaptai/models/variants/fallback_a2/lora_lr5e-5_s0/model",
+  "base_model": "Qwen/Qwen2.5-1.5B",
+  "base_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "base": "bf16",
+  "meta": {
+    "timestamp": "2026-12-03T23:07:37+0000",
+    "git_commit": null,
+    "git_dirty": false,
+    "python": "3.12.16",
+    "torch": "2.9.1+cu128",
+    "transformers": "5.20.2",
+    "host": "adaptai-a100",
+    "variant": "fallback_a2",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "evidence_path": "results/variants/fallback_a2/lora_lr5e-5_s0/export.json"
+  }
+}
